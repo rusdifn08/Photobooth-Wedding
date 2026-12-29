@@ -163,34 +163,35 @@ export function CaptureBoothPage({
     <FullscreenCaptureShell
       flashKey={flashKey}
       topBar={
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             {!autoLooping && retakeSlotIndex === null && (
               <button
                 type="button"
+                aria-label={t('common.back')}
                 onClick={() => {
                   soundEngine.playTap();
                   onBack();
                 }}
-                className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border border-[#F6F1E7]/20 bg-[#12110F]/70 px-4 font-sans text-xs font-semibold text-[#F6F1E7]"
+                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-[#F6F1E7]/20 bg-[#12110F]/70 px-3 font-sans text-xs font-semibold text-[#F6F1E7] sm:h-12 sm:px-4"
               >
                 <ArrowLeft size={16} weight="regular" />
-                <span>{t('common.back')}</span>
+                <span className="hidden sm:inline">{t('common.back')}</span>
               </button>
             )}
           </div>
 
-          <p className="rounded-full border border-[#D4B47A]/35 bg-[#12110F]/75 px-5 py-2 font-sans text-sm font-semibold tracking-wide text-[#F6F1E7]">
+          <p className="min-w-0 truncate rounded-full border border-[#D4B47A]/35 bg-[#12110F]/75 px-3.5 py-1.5 font-sans text-xs font-semibold tracking-wide text-[#F6F1E7] sm:px-5 sm:py-2 sm:text-sm">
             {cueText}
           </p>
 
-          <span className="rounded-full border border-[#F6F1E7]/18 bg-[#12110F]/70 px-4 py-2 font-mono text-xs text-[#E4CCA0] tabular-nums">
+          <span className="shrink-0 rounded-full border border-[#F6F1E7]/18 bg-[#12110F]/70 px-3 py-1.5 font-mono text-[11px] text-[#E4CCA0] tabular-nums sm:px-4 sm:py-2 sm:text-xs">
             {Object.keys(capturedSlots).length} / {totalSlots}
           </span>
         </div>
       }
       bottomDock={
-        <GlassSurface className="flex flex-col gap-3 p-4">
+        <GlassSurface className="flex flex-col gap-2.5 p-3 sm:gap-3 sm:p-4">
           <FilterCarousel
             activeFilterId={filterId}
             darkroom
@@ -199,7 +200,7 @@ export function CaptureBoothPage({
               setFilterId(id);
             }}
           />
-          <div className="flex items-center justify-between gap-4 pt-1">
+          <div className="flex flex-col items-center gap-3 pt-1 sm:flex-row sm:justify-between sm:gap-4">
             <CameraControlsBar
               timerSeconds={timerSeconds}
               mirrorPreview={mirrorPreview}
@@ -237,7 +238,7 @@ export function CaptureBoothPage({
         mirrorPreview={mirrorPreview}
         countdownValue={countdownValue}
         countdownProgress={countdownProgress}
-        className="mx-4 my-20"
+        className="mx-2 my-2 sm:mx-4 lg:my-20"
       />
     </FullscreenCaptureShell>
   );

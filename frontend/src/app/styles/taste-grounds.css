@@ -18,6 +18,30 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Mobile-First Safe-Area Inset Utilities (iOS notch / Android gesture bar) */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+.px-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Hide scrollbars cleanly on touch horizontal carousels */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 /* Ground 01 — Cotton Rag Paper (Light / Ivory Atelier) */
 .ground-cotton-rag {
   position: relative;

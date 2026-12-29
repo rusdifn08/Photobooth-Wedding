@@ -55,8 +55,8 @@ export function DeliveryHubPage({ onFinish }: DeliveryHubPageProps) {
     <KioskAtelierShell
       header={<KioskSessionHeader step={{ current: 5, total: 5, label: t('delivery.step') }} />}
       footer={
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4">
-          <p className="font-mono text-xs text-ink-muted tabular-nums">
+        <div className="mx-auto flex w-full max-w-6xl flex-col-reverse items-stretch justify-between gap-2.5 sm:flex-row sm:items-center sm:gap-4">
+          <p className="text-center font-mono text-[11px] text-ink-muted tabular-nums sm:text-left sm:text-xs">
             {t('delivery.autoResetHint', { sec: autoSeconds })}
           </p>
           <EditorialButton
@@ -67,6 +67,7 @@ export function DeliveryHubPage({ onFinish }: DeliveryHubPageProps) {
               soundEngine.playTap();
               onFinish();
             }}
+            className="w-full sm:w-auto"
           >
             {t('common.done')}
           </EditorialButton>
@@ -76,8 +77,8 @@ export function DeliveryHubPage({ onFinish }: DeliveryHubPageProps) {
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6">
         <EditorialHeading scale="screen" align="center" title={t('delivery.heading')} />
 
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-          <section className="atelier-card flex flex-col items-center gap-5 rounded-[14px] p-6 lg:col-span-6">
+        <div className="grid gap-5 lg:grid-cols-12 lg:items-start lg:gap-8">
+          <section className="atelier-card flex flex-col items-center gap-4 rounded-[14px] p-4 sm:gap-5 sm:p-6 lg:col-span-6">
             <div
               className="optical-photo-frame w-full max-w-[340px]"
               style={{

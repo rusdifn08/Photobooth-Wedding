@@ -29,7 +29,7 @@ export const LiveCameraStage = forwardRef<LiveCameraStageHandle, LiveCameraStage
     {
       filterId,
       mirrorPreview = true,
-      aspectRatio = '4 / 3',
+      aspectRatio,
       countdownValue = null,
       countdownProgress = 0,
       className,
@@ -129,9 +129,10 @@ export const LiveCameraStage = forwardRef<LiveCameraStageHandle, LiveCameraStage
       <div
         className={cn(
           'relative flex w-full max-w-4xl items-center justify-center overflow-hidden rounded-[12px] bg-[#11100E]',
+          !aspectRatio && 'aspect-[3/4] sm:aspect-[4/3]',
           className,
         )}
-        style={{ aspectRatio }}
+        style={aspectRatio ? { aspectRatio } : undefined}
       >
         <SpotlightCountdownEdge
           active={countdownValue !== null && countdownValue > 0}
@@ -157,11 +158,11 @@ export const LiveCameraStage = forwardRef<LiveCameraStageHandle, LiveCameraStage
         {!useCssFallback && <canvas ref={canvasRef} className="h-full w-full object-cover" />}
 
         {/* Leica-style optical viewfinder corner brackets */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-6">
-          <span className="absolute top-0 left-0 h-8 w-8 border-t-2 border-l-2 border-[#FDFBF7]/45" />
-          <span className="absolute top-0 right-0 h-8 w-8 border-t-2 border-r-2 border-[#FDFBF7]/45" />
-          <span className="absolute bottom-0 left-0 h-8 w-8 border-b-2 border-l-2 border-[#FDFBF7]/45" />
-          <span className="absolute right-0 bottom-0 h-8 w-8 border-r-2 border-b-2 border-[#FDFBF7]/45" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-3 sm:inset-6">
+          <span className="absolute top-0 left-0 h-5 w-5 border-t-2 border-l-2 border-[#FDFBF7]/45 sm:h-8 sm:w-8" />
+          <span className="absolute top-0 right-0 h-5 w-5 border-t-2 border-r-2 border-[#FDFBF7]/45 sm:h-8 sm:w-8" />
+          <span className="absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-[#FDFBF7]/45 sm:h-8 sm:w-8" />
+          <span className="absolute right-0 bottom-0 h-5 w-5 border-r-2 border-b-2 border-[#FDFBF7]/45 sm:h-8 sm:w-8" />
         </div>
 
         {/* Center Countdown */}

@@ -39,12 +39,14 @@ export function TemplateGalleryPage({
         />
       }
       footer={
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4">
-          <div className="hidden sm:block">
-            <p className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-stretch justify-between gap-2.5 sm:flex-row sm:items-center sm:gap-4">
+          <div className="flex items-center justify-between sm:block">
+            <p className="truncate font-display text-base font-medium text-ink sm:text-xl">
+              {activeTemplate.name}
+            </p>
+            <p className="shrink-0 font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase sm:text-[11px] sm:tracking-[0.14em]">
               {activeTemplate.layers.photoSlots.length} Pose • {activeTemplate.format.dpi} DPI
             </p>
-            <p className="font-display text-xl font-medium text-ink">{activeTemplate.name}</p>
           </div>
           <EditorialButton
             intent="primary"

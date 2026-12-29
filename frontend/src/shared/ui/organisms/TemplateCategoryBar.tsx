@@ -31,7 +31,7 @@ export function TemplateCategoryBar({
 }: TemplateCategoryBarProps) {
   return (
     <div className={cn('flex flex-wrap items-center justify-between gap-3', className)}>
-      <div className="flex flex-1 gap-2 overflow-x-auto pb-1">
+      <div className="scrollbar-none flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-1 sm:gap-2">
         {categories.map((cat) => {
           const active = cat.id === activeCategory;
           return (
@@ -41,7 +41,7 @@ export function TemplateCategoryBar({
               aria-pressed={active}
               onClick={() => onCategoryChange(cat.id)}
               className={cn(
-                'inline-flex min-h-14 shrink-0 cursor-pointer items-center rounded-[8px] border px-4 font-sans text-sm font-medium transition-colors active:scale-[0.97]',
+                'inline-flex min-h-10 shrink-0 cursor-pointer items-center rounded-[8px] border px-3 font-sans text-xs font-medium transition-colors active:scale-[0.97] sm:min-h-14 sm:px-4 sm:text-sm',
                 active
                   ? 'border-brass bg-brass text-on-brass'
                   : 'border-hairline bg-elevated text-ink-secondary hover:border-hairline-strong hover:text-ink',
@@ -55,7 +55,7 @@ export function TemplateCategoryBar({
 
       <fieldset
         aria-label="Gallery view mode"
-        className="m-0 inline-flex min-h-14 shrink-0 items-center rounded-[8px] border border-hairline bg-subtle p-1"
+        className="m-0 inline-flex min-h-10 shrink-0 items-center rounded-[8px] border border-hairline bg-subtle p-1 sm:min-h-14"
       >
         <button
           type="button"

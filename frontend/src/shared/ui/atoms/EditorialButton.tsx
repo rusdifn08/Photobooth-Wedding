@@ -15,9 +15,9 @@ const editorialButtonVariants = cva(
           'bg-danger text-[#FDFBF7] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] hover:opacity-95',
       },
       size: {
-        md: 'min-h-14 px-5 text-base',
-        lg: 'min-h-16 min-w-[200px] px-8 text-lg',
-        xl: 'min-h-[76px] min-w-[240px] px-10 text-xl',
+        md: 'min-h-11 px-4 text-sm sm:min-h-14 sm:px-5 sm:text-base',
+        lg: 'min-h-12 px-5 text-base sm:min-h-16 sm:min-w-[200px] sm:px-8 sm:text-lg',
+        xl: 'min-h-14 px-6 text-base sm:min-h-[76px] sm:min-w-[240px] sm:px-10 sm:text-xl',
       },
     },
     defaultVariants: {

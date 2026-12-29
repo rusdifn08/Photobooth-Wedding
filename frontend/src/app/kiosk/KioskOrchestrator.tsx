@@ -176,7 +176,7 @@ export function KioskOrchestrator({ onOpenAdmin }: KioskOrchestratorProps) {
       {currentState === 'CREATIVE_STUDIO' && (
         <Suspense
           fallback={
-            <div className="flex min-h-screen items-center justify-center bg-canvas">
+            <div className="flex min-h-dvh items-center justify-center bg-canvas">
               <ProgressRing
                 size={64}
                 progress={0.65}

@@ -11,9 +11,9 @@ export interface EditorialHeadingProps {
 }
 
 const SCALE_CLASSES = {
-  hero: 'text-[clamp(3.25rem,6vw,5.25rem)] leading-[1.04] tracking-[-0.02em]',
-  screen: 'text-[clamp(2rem,3.5vw,3rem)] leading-[1.12] tracking-[-0.015em]',
-  section: 'text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.18] tracking-[-0.01em]',
+  hero: 'text-[clamp(2.5rem,7vw,5.25rem)] leading-[1.04] tracking-[-0.02em]',
+  screen: 'text-[clamp(1.75rem,4vw,3rem)] leading-[1.12] tracking-[-0.015em]',
+  section: 'text-[clamp(1.375rem,2.6vw,2rem)] leading-[1.18] tracking-[-0.01em]',
 } as const;
 
 export function EditorialHeading({
@@ -38,7 +38,7 @@ export function EditorialHeading({
       {subtitle && (
         <p
           className={cn(
-            'mt-3 font-sans text-[17px] leading-[1.5] text-ink-secondary',
+            'mt-2.5 font-sans text-sm leading-[1.5] text-ink-secondary sm:mt-3 sm:text-[17px]',
             align === 'center' && 'mx-auto max-w-xl',
           )}
         >

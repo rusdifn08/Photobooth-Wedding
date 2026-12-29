@@ -113,11 +113,26 @@ export function KonvaStudioCanvas({
   onRemoveSticker,
 }: KonvaStudioCanvasProps) {
   const stageRef = useRef<Konva.Stage | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [containerWidth, setContainerWidth] = useState(340);
   const [swapSourceIndex, setSwapSourceIndex] = useState<number | null>(null);
   const { widthPx, heightPx } = template.format;
 
-  const maxStageW = widthPx > heightPx ? 560 : 340;
-  const maxStageH = widthPx > heightPx ? 420 : 540;
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const update = () => {
+      if (el.clientWidth > 0) setContainerWidth(el.clientWidth);
+    };
+    update();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const maxStageW = Math.min(Math.max(240, containerWidth - 16), widthPx > heightPx ? 560 : 340);
+  const maxStageH = containerWidth < 480 ? 380 : widthPx > heightPx ? 420 : 540;
   const scale = Math.min(maxStageW / widthPx, maxStageH / heightPx);
   const activeFilter = getFilterById(filterId);
 
@@ -139,7 +154,7 @@ export function KonvaStudioCanvas({
   };
 
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div ref={containerRef} className="flex w-full flex-col items-center gap-3">
       <div
         className="optical-photo-frame overflow-hidden rounded-[8px] border border-hairline"
         style={{ filter: activeFilter.cssFilterFallback }}
@@ -245,7 +260,7 @@ export function KonvaStudioCanvas({
           </Layer>
         </Stage>
       </div>
-      <p className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+      <p className="text-center font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase sm:text-[11px] sm:tracking-[0.14em]">
         {swapSourceIndex !== null
           ? `Pilih foto tujuan untuk ditukar dengan Pose ${swapSourceIndex + 1}`
           : 'Ketuk 2 foto untuk menukar • Geser stiker untuk memindah'}

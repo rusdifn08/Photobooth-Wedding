@@ -57,7 +57,7 @@ export function VirtualTouchKeyboard({
               const localPart = value.split('@')[0] ?? value;
               onChange(`${localPart}${domain}`);
             }}
-            className="min-h-12 cursor-pointer rounded-[8px] border border-hairline bg-subtle px-4 font-mono text-xs font-medium text-ink transition-colors hover:border-brass"
+            className="min-h-10 cursor-pointer rounded-[8px] border border-hairline bg-subtle px-3 font-mono text-[11px] font-medium text-ink transition-colors hover:border-brass sm:min-h-12 sm:px-4 sm:text-xs"
           >
             {domain}
           </button>
@@ -65,13 +65,13 @@ export function VirtualTouchKeyboard({
       </div>
 
       {EMAIL_ROWS.map((row) => (
-        <div key={row.join('')} className="grid grid-cols-10 gap-1.5">
+        <div key={row.join('')} className="grid grid-cols-10 gap-1 sm:gap-1.5">
           {row.map((key) => (
             <button
               key={key}
               type="button"
               onClick={() => append(key)}
-              className="flex h-14 cursor-pointer items-center justify-center rounded-[8px] border border-hairline bg-elevated font-sans text-base font-medium text-ink uppercase transition-transform active:scale-95 hover:border-hairline-strong"
+              className="flex h-10 cursor-pointer items-center justify-center rounded-[6px] border border-hairline bg-elevated font-sans text-xs font-medium text-ink uppercase transition-transform active:scale-95 hover:border-hairline-strong sm:h-14 sm:rounded-[8px] sm:text-base"
             >
               {key}
             </button>

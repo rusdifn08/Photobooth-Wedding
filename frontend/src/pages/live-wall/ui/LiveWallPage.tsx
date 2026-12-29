@@ -83,13 +83,13 @@ export function LiveWallPage() {
       qualityTier={qualityTier}
       topRibbon={
         <>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-3 sm:gap-5">
             <MonogramCrest size="md" />
-            <div>
-              <h1 className="font-display text-4xl leading-none font-medium text-ink">
+            <div className="min-w-0">
+              <h1 className="truncate font-display text-2xl leading-none font-medium text-ink sm:text-4xl">
                 {config.coupleNames}
               </h1>
-              <p className="mt-1 font-mono text-xs tracking-[0.2em] text-brass uppercase">
+              <p className="mt-1 font-mono text-[10px] tracking-[0.16em] text-brass uppercase sm:text-xs sm:tracking-[0.2em]">
                 {config.hashtag} • {t('liveWall.subtitle')}
               </p>
             </div>

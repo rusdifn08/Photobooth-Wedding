@@ -26,12 +26,12 @@ export function AttractPage({ onStart, onSecretAdminTap }: AttractPageProps) {
   const dateLabel = locale === 'id' ? config.dateFormattedId : config.dateFormattedEn;
 
   return (
-    <div className="kiosk-lock relative flex min-h-screen w-full flex-col overflow-hidden bg-canvas">
+    <div className="kiosk-lock pt-safe pb-safe relative flex min-h-dvh w-full flex-col overflow-hidden bg-canvas">
       <SilkFoldsBackdrop theme={theme} />
       <FlutedGlassVeil ribCount={34} intensity="subtle" className="opacity-55" />
 
       {/* Top Ceremonial Bar */}
-      <header className="relative z-20 flex h-[84px] items-center justify-between px-6 md:px-10">
+      <header className="relative z-20 flex h-16 items-center justify-between px-4 sm:h-[84px] sm:px-6 md:px-10">
         <MonogramCrest size="md" onSecretTap={onSecretAdminTap} />
         <LanguageSegmentedToggle
           locale={locale}
@@ -50,7 +50,7 @@ export function AttractPage({ onStart, onSecretAdminTap }: AttractPageProps) {
           soundEngine.playTap();
           onStart();
         }}
-        className="relative z-10 flex flex-1 cursor-pointer flex-col items-center justify-center px-6 pb-16 text-center"
+        className="relative z-10 flex flex-1 cursor-pointer flex-col items-center justify-center px-5 pb-10 text-center sm:px-6 sm:pb-16"
       >
         <m.p
           initial={{ opacity: 0, y: 12 }}
@@ -65,7 +65,7 @@ export function AttractPage({ onStart, onSecretAdminTap }: AttractPageProps) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-4 font-display text-[clamp(3.75rem,11vw,7.5rem)] leading-[0.98] font-medium tracking-[-0.02em] text-ink"
+          className="mt-3 font-display text-[clamp(2.75rem,12vw,7.5rem)] leading-[0.98] font-medium tracking-[-0.02em] text-ink sm:mt-4"
         >
           Rusdi <span className="italic font-normal text-brass">&amp;</span> Risa
         </m.h1>
@@ -78,18 +78,19 @@ export function AttractPage({ onStart, onSecretAdminTap }: AttractPageProps) {
           {dateLabel} • {config.hashtag}
         </p>
 
-        <p className="mt-5 max-w-md font-sans text-lg text-ink-secondary">
+        <p className="mt-4 max-w-md font-sans text-base text-ink-secondary sm:mt-5 sm:text-lg">
           {t('attract.headline')}
         </p>
 
         <m.div
           animate={{ scale: [1, 1.028, 1] }}
           transition={{ duration: 3.4, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
-          className="mt-10"
+          className="mt-8 w-full max-w-xs sm:mt-10 sm:w-auto sm:max-w-none"
         >
           <EditorialButton
             intent="primary"
             size="xl"
+            className="w-full sm:w-auto"
             onClick={(e) => {
               e.stopPropagation();
               soundEngine.unlock();

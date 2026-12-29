@@ -44,7 +44,7 @@ export function ThankYouPage({ onComplete }: ThankYouPageProps) {
   }, [onComplete]);
 
   return (
-    <div className="kiosk-lock relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-canvas p-8 text-center">
+    <div className="kiosk-lock pt-safe pb-safe relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-canvas p-5 text-center sm:p-8">
       <SilkFoldsBackdrop theme={theme} />
       <m.div
         initial={{ opacity: 0, y: 16 }}
@@ -59,7 +59,9 @@ export function ThankYouPage({ onComplete }: ThankYouPageProps) {
         <div className="w-48">
           <HairlineDivider ornament />
         </div>
-        <p className="font-sans text-lg text-ink-secondary">{t('thankYou.subtitle')}</p>
+        <p className="font-sans text-base text-ink-secondary sm:text-lg">
+          {t('thankYou.subtitle')}
+        </p>
         <p className="font-mono text-xs tracking-[0.22em] text-brass uppercase">{hashtag}</p>
       </m.div>
     </div>

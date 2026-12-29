@@ -49,11 +49,11 @@ export function FannedTemplateGallery({
   );
 
   return (
-    <div className="mx-auto grid w-full max-w-7xl flex-1 gap-8 lg:grid-cols-12 lg:items-start">
+    <div className="mx-auto grid w-full max-w-7xl flex-1 gap-5 lg:grid-cols-12 lg:items-start lg:gap-8">
       {/* Left 58%: Live Editorial Template Preview */}
-      <section className="atelier-card flex flex-col items-center justify-center rounded-[14px] p-6 lg:col-span-6">
+      <section className="atelier-card flex flex-col items-center justify-center rounded-[14px] p-4 sm:p-6 lg:col-span-6">
         <div
-          className="optical-photo-frame w-full max-w-[340px]"
+          className="optical-photo-frame w-full max-w-[260px] sm:max-w-[340px]"
           style={{
             aspectRatio: `${activeTemplate.format.widthPx} / ${activeTemplate.format.heightPx}`,
             maxHeight: activeTemplate.format.type === 'postcard_4r_landscape' ? '260px' : '440px',
@@ -69,7 +69,9 @@ export function FannedTemplateGallery({
               : '4R Studio Print'}{' '}
             • {activeTemplate.layers.photoSlots.length} Pose
           </p>
-          <h2 className="mt-1 font-display text-3xl font-medium text-ink">{activeTemplate.name}</h2>
+          <h2 className="mt-1 font-display text-2xl font-medium text-ink sm:text-3xl">
+            {activeTemplate.name}
+          </h2>
           <p className="mt-1 font-mono text-xs text-ink-muted">
             {activeTemplate.format.widthPx}×{activeTemplate.format.heightPx} px •{' '}
             {activeTemplate.format.dpi} DPI

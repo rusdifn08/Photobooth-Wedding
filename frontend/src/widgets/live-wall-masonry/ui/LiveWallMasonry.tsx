@@ -17,18 +17,22 @@ export function LiveWallMasonry({
 }: LiveWallMasonryProps) {
   if (items.length === 0) {
     return (
-      <div className="atelier-card flex min-h-[380px] flex-col items-center justify-center rounded-[20px] p-12 text-center">
+      <div className="atelier-card flex min-h-[260px] flex-col items-center justify-center rounded-[20px] p-6 text-center sm:min-h-[380px] sm:p-12">
         <p className="font-mono text-xs tracking-[0.22em] text-brass uppercase">
           Rusdi &amp; Risa Gallery
         </p>
-        <h2 className="mt-3 font-display text-4xl font-medium text-ink">{emptyTitle}</h2>
-        <p className="mt-3 max-w-md font-sans text-base text-ink-secondary">{emptySubtitle}</p>
+        <h2 className="mt-3 font-display text-2xl font-medium text-ink sm:text-4xl">
+          {emptyTitle}
+        </h2>
+        <p className="mt-3 max-w-md font-sans text-sm text-ink-secondary sm:text-base">
+          {emptySubtitle}
+        </p>
       </div>
     );
   }
 
   return (
-    <div className={cn('grid gap-5 sm:grid-cols-2 xl:grid-cols-3', className)}>
+    <div className={cn('grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3', className)}>
       <AnimatePresence initial={false}>
         {items.map((item) => (
           <m.article
@@ -91,7 +95,7 @@ export function LiveWallSpotlightCard({ item, label }: LiveWallSpotlightCardProp
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -12 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="atelier-card flex flex-col gap-5 rounded-[20px] p-5"
+        className="atelier-card flex flex-col gap-4 rounded-[20px] p-4 sm:gap-5 sm:p-5"
       >
         <div className="flex items-center justify-between">
           <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-brass uppercase">

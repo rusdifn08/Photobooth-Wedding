@@ -39,6 +39,7 @@ export function PrintSharePanel({
 
   const [shareChannel, setShareChannel] = useState<'none' | 'whatsapp' | 'email'>('none');
   const [recipient, setRecipient] = useState('');
+  const [showMobileKeypad, setShowMobileKeypad] = useState(false);
   const [sendFeedback, setSendFeedback] = useState<string | null>(null);
 
   const shareUrl = resolveShareUrl(shortCode, publicShareUrl);
@@ -75,7 +76,7 @@ export function PrintSharePanel({
   return (
     <div className="flex flex-col gap-5">
       {/* Studio Print Card */}
-      <section className="atelier-card rounded-[14px] p-6">
+      <section className="atelier-card rounded-[14px] p-4 sm:p-6">
         <div className="flex items-center justify-between">
           <h3 className="font-display text-2xl font-medium text-ink">{t('delivery.printTitle')}</h3>
           <StatusDot
@@ -128,7 +129,7 @@ export function PrintSharePanel({
       </section>
 
       {/* QR & Optional WA/Email Share Card */}
-      <section className="atelier-card flex flex-col items-center gap-4 rounded-[14px] p-6">
+      <section className="atelier-card flex flex-col items-center gap-4 rounded-[14px] p-4 sm:p-6">
         <QrMonogramCard
           value={shareUrl}
           shortCode={shortCode}
@@ -164,19 +165,30 @@ export function PrintSharePanel({
         </div>
 
         {shareChannel !== 'none' && (
-          <div className="w-full space-y-3 rounded-[10px] border border-hairline bg-subtle p-4">
+          <div className="w-full space-y-3 rounded-[10px] border border-hairline bg-subtle p-3.5 sm:p-4">
             <input
-              type="text"
-              readOnly
+              type={shareChannel === 'email' ? 'email' : 'tel'}
+              inputMode={shareChannel === 'email' ? 'email' : 'tel'}
+              autoComplete={shareChannel === 'email' ? 'email' : 'tel'}
               value={recipient}
+              onChange={(e) => setRecipient(e.target.value)}
               placeholder={shareChannel === 'whatsapp' ? '0812...' : 'nama@email.com'}
-              className="min-h-12 w-full rounded-[8px] border border-hairline bg-elevated px-4 font-mono text-sm text-ink"
+              className="min-h-12 w-full rounded-[8px] border border-hairline bg-elevated px-3.5 font-mono text-sm text-ink outline-none focus:border-brass sm:px-4"
             />
-            <VirtualTouchKeyboard
-              mode={shareChannel === 'whatsapp' ? 'phone' : 'email'}
-              value={recipient}
-              onChange={setRecipient}
-            />
+            <button
+              type="button"
+              onClick={() => setShowMobileKeypad((prev) => !prev)}
+              className="text-left font-mono text-[11px] tracking-[0.08em] text-ink-muted underline underline-offset-4 md:hidden"
+            >
+              {showMobileKeypad ? 'Sembunyikan keyboard layar' : 'Gunakan keyboard layar kiosk'}
+            </button>
+            <div className={showMobileKeypad ? 'block' : 'hidden md:block'}>
+              <VirtualTouchKeyboard
+                mode={shareChannel === 'whatsapp' ? 'phone' : 'email'}
+                value={recipient}
+                onChange={setRecipient}
+              />
+            </div>
             <EditorialButton
               intent="primary"
               size="md"

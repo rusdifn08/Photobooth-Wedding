@@ -14,7 +14,7 @@ export interface LiveWallShellProps {
 }
 
 /**
- * TV / Projector 4K overscan-safe ceremonial display shell (zero guest buttons).
+ * Responsive Live Wall shell (mobile-first single column -> TV / Projector 4K overscan-safe layout).
  */
 export function LiveWallShell({
   theme,
@@ -25,16 +25,20 @@ export function LiveWallShell({
   className,
 }: LiveWallShellProps) {
   return (
-    <div className={cn('relative min-h-screen w-full overflow-hidden bg-canvas', className)}>
+    <div className={cn('relative min-h-dvh w-full overflow-hidden bg-canvas', className)}>
       <SilkFoldsBackdrop theme={theme} qualityTier={qualityTier} />
-      <div className="relative z-10 flex min-h-screen flex-col gap-8 p-8 lg:p-16">
-        <header className="flex items-center justify-between border-b border-hairline pb-6">
+      <div className="pt-safe pb-safe relative z-10 flex min-h-dvh flex-col gap-5 p-4 sm:gap-6 sm:p-6 lg:gap-8 lg:p-12 2xl:p-16">
+        <header className="flex flex-col gap-3 border-b border-hairline pb-4 sm:flex-row sm:items-center sm:justify-between sm:pb-6">
           {topRibbon}
         </header>
 
-        <div className="grid flex-1 gap-8 lg:grid-cols-12">
-          <div className={cn(spotlight ? 'lg:col-span-8' : 'lg:col-span-12')}>{masonry}</div>
-          {spotlight && <aside className="lg:col-span-4">{spotlight}</aside>}
+        <div className="grid flex-1 gap-5 sm:gap-6 lg:grid-cols-12 lg:gap-8">
+          <div className={cn('min-w-0', spotlight ? 'lg:col-span-8' : 'lg:col-span-12')}>
+            {masonry}
+          </div>
+          {spotlight && (
+            <aside className="order-first min-w-0 lg:order-last lg:col-span-4">{spotlight}</aside>
+          )}
         </div>
       </div>
     </div>

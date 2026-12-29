@@ -1,12 +1,12 @@
-/* Tier 3 — Component Tokens */
+/* Tier 3 — Mobile-First Component Tokens */
 :root {
   --btn-primary-bg: var(--accent-primary);
   --btn-primary-ink: var(--ink-on-accent);
-  --btn-primary-min-h: 64px;
+  --btn-primary-min-h: 52px;
   --btn-primary-highlight: rgba(255, 255, 255, 0.18);
 
-  --shutter-size: 88px;
-  --shutter-core-size: 70px;
+  --shutter-size: 72px;
+  --shutter-core-size: 56px;
   --shutter-ring-width: 4px;
   --shutter-ring-color: rgba(253, 251, 247, 0.92);
   --shutter-core-bg: #fdfbf7;
@@ -24,5 +24,14 @@
   /* QR Monogram Card is always bright cotton paper for instant mobile camera lock */
   --qr-surface: #fdfbf7;
   --qr-ink: #141311;
-  --qr-size: 256px;
+  --qr-size: 184px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --btn-primary-min-h: 64px;
+    --shutter-size: 88px;
+    --shutter-core-size: 70px;
+    --qr-size: 256px;
+  }
 }

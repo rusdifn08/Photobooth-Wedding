@@ -29,7 +29,7 @@ export function FannedTemplateDeck({
 }: FannedTemplateDeckProps) {
   if (viewMode === 'grid') {
     return (
-      <div className={cn('grid grid-cols-2 gap-4', className)}>
+      <div className={cn('grid grid-cols-2 gap-3 sm:gap-4', className)}>
         {items.map((item) => (
           <TemplatePreviewTile
             key={item.id}
@@ -54,7 +54,7 @@ export function FannedTemplateDeck({
       items={items.map((item) => ({
         id: item.id,
         content: (
-          <div className="w-[210px]">
+          <div className="w-[168px] sm:w-[210px]">
             <TemplatePreviewTile
               id={item.id}
               name={item.name}

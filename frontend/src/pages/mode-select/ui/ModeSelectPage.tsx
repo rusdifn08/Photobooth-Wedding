@@ -75,7 +75,7 @@ export function ModeSelectPage({ onSelectMode, onBack, onSecretAdminTap }: ModeS
         />
       }
     >
-      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-10">
+      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-6 sm:gap-10">
         <EditorialHeading
           align="center"
           scale="screen"
@@ -84,7 +84,7 @@ export function ModeSelectPage({ onSelectMode, onBack, onSecretAdminTap }: ModeS
           subtitle={t('mode.subtitle')}
         />
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-5">
           {modes.map((mode) => (
             <EditorialModeCard
               key={mode.id}

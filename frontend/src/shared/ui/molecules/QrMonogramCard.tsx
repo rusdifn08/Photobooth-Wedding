@@ -50,11 +50,11 @@ export function QrMonogramCard({
   return (
     <div
       className={cn(
-        'flex flex-col items-center rounded-[20px] border border-[#E5DCCB] bg-[#FDFBF7] p-5 text-[#141311] shadow-[0_12px_32px_-16px_rgba(27,24,21,0.22)]',
+        'flex w-full max-w-[260px] flex-col items-center rounded-[20px] border border-[#E5DCCB] bg-[#FDFBF7] p-4 text-[#141311] shadow-[0_12px_32px_-16px_rgba(27,24,21,0.22)] sm:p-5',
         className,
       )}
     >
-      <div className="relative" style={{ width: size, height: size }}>
+      <div className="relative aspect-square w-full" style={{ maxWidth: size }}>
         <svg
           width={size}
           height={size}

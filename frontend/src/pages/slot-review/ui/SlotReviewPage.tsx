@@ -42,7 +42,7 @@ export function SlotReviewPage({
         />
       }
       footer={
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-center gap-4 sm:justify-between">
+        <div className="mx-auto flex w-full max-w-5xl flex-col-reverse items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
           <EditorialButton
             intent="secondary"
             size="lg"
@@ -51,6 +51,7 @@ export function SlotReviewPage({
               soundEngine.playTap();
               onEnterStudio();
             }}
+            className="w-full sm:w-auto"
           >
             {t('review.studioCta')}
           </EditorialButton>
@@ -63,6 +64,7 @@ export function SlotReviewPage({
               soundEngine.playTap();
               onFastTrack();
             }}
+            className="w-full sm:w-auto"
           >
             {t('review.fastTrackCta')}
           </EditorialButton>
