@@ -1,4 +1,4 @@
-import { CheckCircle, Circle } from '@phosphor-icons/react';
+﻿import { CheckCircle, Circle } from '@phosphor-icons/react';
 
 interface RoadmapSession {
   id: number;
@@ -22,8 +22,8 @@ const SESSION_ROADMAP: RoadmapSession[] = [
   },
   {
     id: 3,
-    title: 'Entities & 16 Templates',
-    scope: 'Zod v4 Registry, 16 Declarative Presets & 300 DPI Artwork Engine',
+    title: 'Entities & 17 Templates',
+    scope: 'Zod v4 Registry, 17 Declarative Presets & 300 DPI Artwork Engine',
     done: true,
   },
   {
@@ -35,7 +35,7 @@ const SESSION_ROADMAP: RoadmapSession[] = [
   {
     id: 5,
     title: 'Widgets & Kiosk Pages',
-    scope: 'Konva Studio, Signature Pad, TanStack Router, Screens 01–09',
+    scope: 'Konva Studio, Signature Pad, TanStack Router, Screens 01â€“09',
     done: true,
   },
   {

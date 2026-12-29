@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 import {
   getTemplatesByCategory,
   PhotoboothTemplateSchema,
@@ -6,11 +6,11 @@ import {
   validateTemplateSafeZones,
 } from '#entities/photobooth-template/index.ts';
 
-describe('TEMPLATE_REGISTRY (16 declarative Rusdi & Risa presets)', () => {
-  it('contains exactly 16 unique templates covering all 5 categories', () => {
-    expect(TEMPLATE_REGISTRY).toHaveLength(16);
+describe('TEMPLATE_REGISTRY (17 declarative Rusdi & Risa presets)', () => {
+  it('contains exactly 17 unique templates covering all 5 categories', () => {
+    expect(TEMPLATE_REGISTRY).toHaveLength(17);
     const ids = new Set(TEMPLATE_REGISTRY.map((t) => t.id));
-    expect(ids.size).toBe(16);
+    expect(ids.size).toBe(17);
 
     const categories = [
       'classic-luxury',

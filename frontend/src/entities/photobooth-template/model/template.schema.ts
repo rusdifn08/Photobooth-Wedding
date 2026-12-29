@@ -32,6 +32,7 @@ export const ArtworkMotifSchema = z.enum([
   'chrome-sparkle',
   'duotone-quadrants',
   'guestbook-ruled',
+  'ticket-stub-maroon',
 ]);
 
 export const PhotoSlotSchema = z.object({

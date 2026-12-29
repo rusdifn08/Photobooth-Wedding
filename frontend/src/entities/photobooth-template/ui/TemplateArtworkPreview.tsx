@@ -53,6 +53,28 @@ export function TemplateArtworkPreview({
           </g>
         ))}
 
+      {/* Maroon cinema ticket stub */}
+      {template.motif === 'ticket-stub-maroon' && (
+        <g>
+          <rect x={54} y={176} width={492} height={1414} fill="#EFE6D2" />
+          <rect
+            x={74}
+            y={196}
+            width={452}
+            height={1374}
+            fill="none"
+            stroke="#7B1E26"
+            strokeOpacity={0.22}
+            strokeWidth={2}
+          />
+          <circle cx={54} cy={1250} r={24} fill="#7B1E26" />
+          <circle cx={546} cy={1250} r={24} fill="#7B1E26" />
+          <rect x={244} y={1237} width={112} height={26} rx={13} fill="#7B1E26" />
+          <circle cx={90} cy={1040} r={14} fill="#E0CDB0" />
+          <path d="M-20 1490 a52 52 0 0 1 100 0 a52 52 0 0 1 -100 0z" fill="#1A1514" />
+        </g>
+      )}
+
       {/* Newspaper masthead lines */}
       {template.motif === 'newspaper-masthead' && (
         <g stroke="#1A1816" strokeWidth={5}>

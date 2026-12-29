@@ -17,6 +17,7 @@ import { TEMPLATE_13_ROMANTIC_SCRAPBOOK_COLLAGE } from './presets/13-romantic-sc
 import { TEMPLATE_14_Y2K_CHROME_SPARKLE } from './presets/14-y2k-chrome-sparkle.ts';
 import { TEMPLATE_15_DUOTONE_POP_EDITORIAL } from './presets/15-duotone-pop-editorial.ts';
 import { TEMPLATE_16_GUESTBOOK_SIGNATURE_CARD } from './presets/16-guestbook-signature-card.ts';
+import { TEMPLATE_17_MAROON_TICKET_STUB } from './presets/17-maroon-ticket-stub.ts';
 
 const RAW_PRESETS: PhotoboothTemplate[] = [
   TEMPLATE_01_IVORY_GOLD_ATELIER,
@@ -35,6 +36,7 @@ const RAW_PRESETS: PhotoboothTemplate[] = [
   TEMPLATE_14_Y2K_CHROME_SPARKLE,
   TEMPLATE_15_DUOTONE_POP_EDITORIAL,
   TEMPLATE_16_GUESTBOOK_SIGNATURE_CARD,
+  TEMPLATE_17_MAROON_TICKET_STUB,
 ];
 
 export const TEMPLATE_REGISTRY: readonly PhotoboothTemplate[] = RAW_PRESETS.map((preset) =>

@@ -1,11 +1,11 @@
-import { Moon, Sun } from '@phosphor-icons/react';
+﻿import { Moon, Sun } from '@phosphor-icons/react';
 import { useTheme } from '#app/providers/ThemeProvider.tsx';
 import { TEMPLATE_REGISTRY } from '#entities/photobooth-template/index.ts';
 import { useWeddingEventStore } from '#entities/wedding-event/index.ts';
 import type { CaptureMode } from '#shared/contracts/index.ts';
 
 const MODE_LABELS: Record<CaptureMode, string> = {
-  strip_2x6: 'Classic Strip 2×6',
+  strip_2x6: 'Classic Strip 2Ã—6',
   postcard_4r: 'Signature 4R',
   boomerang_gif: 'Boomerang GIF',
   video_greeting: '15s Video Wish',
@@ -79,7 +79,7 @@ export function ThemeTemplatesTab() {
 
       <section className="atelier-card rounded-[12px] p-5">
         <h3 className="font-sans text-sm font-semibold text-ink">
-          Koleksi 16 Template Rusdi &amp; Risa
+          Koleksi 17 Template Rusdi &amp; Risa
         </h3>
         <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
           {TEMPLATE_REGISTRY.map((tpl) => {

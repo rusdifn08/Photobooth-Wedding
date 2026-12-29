@@ -14,6 +14,10 @@ import {
   drawLuxuryAndPrintBackgroundMotif,
   drawLuxuryAndPrintForegroundMotif,
 } from './motifs/renderLuxuryAndPrintMotifs.ts';
+import {
+  drawTicketStubBackgroundMotif,
+  drawTicketStubForegroundMotif,
+} from './motifs/renderTicketStubMotif.ts';
 
 export type DrawablePhotoSource = CanvasImageSource & {
   width: number;
@@ -110,6 +114,7 @@ export function renderTemplateToContext(ctx: AnyCanvas2D, options: TemplateRende
 
   drawLuxuryAndPrintBackgroundMotif(ctx, template);
   drawHeritageAndAnalogBackgroundMotif(ctx, template);
+  drawTicketStubBackgroundMotif(ctx, template);
 
   // Photo Slots
   for (const slot of template.layers.photoSlots) {
@@ -152,6 +157,7 @@ export function renderTemplateToContext(ctx: AnyCanvas2D, options: TemplateRende
 
   drawLuxuryAndPrintForegroundMotif(ctx, template);
   drawHeritageAndAnalogForegroundMotif(ctx, template);
+  drawTicketStubForegroundMotif(ctx, template);
 
   for (const textSpec of template.layers.dynamicTexts) {
     drawSpacedText(ctx, textSpec, interpolateTemplateText(textSpec.content, variables));
