@@ -1,0 +1,56 @@
+{
+  "themes": {
+    "ivory-atelier": {
+      "surface": {
+        "canvas": "#FAF7F2",
+        "elevated": "#FDFBF7",
+        "subtle": "#F2ECE1",
+        "darkroom": "#12110F"
+      },
+      "ink": {
+        "primary": "#1B1815",
+        "secondary": "#4E473F",
+        "muted": "#6B6359",
+        "onAccent": "#FDFBF7"
+      },
+      "accent": {
+        "primary": "#7A5C30"
+      },
+      "border": {
+        "hairline": "rgba(122, 92, 48, 0.22)",
+        "strong": "rgba(27, 24, 21, 0.32)"
+      },
+      "status": {
+        "ready": "#3D543E",
+        "warning": "#8F5A12",
+        "danger": "#9E3830"
+      }
+    },
+    "ballroom-nocturne": {
+      "surface": {
+        "canvas": "#12110F",
+        "elevated": "#1B1916",
+        "subtle": "#24211E",
+        "darkroom": "#12110F"
+      },
+      "ink": {
+        "primary": "#F6F1E7",
+        "secondary": "#C7BFAF",
+        "muted": "#9A9183",
+        "onAccent": "#141311"
+      },
+      "accent": {
+        "primary": "#D4B47A"
+      },
+      "border": {
+        "hairline": "rgba(212, 180, 122, 0.20)",
+        "strong": "rgba(246, 241, 231, 0.30)"
+      },
+      "status": {
+        "ready": "#9BC098",
+        "warning": "#E5B567",
+        "danger": "#E58B80"
+      }
+    }
+  }
+}

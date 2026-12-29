@@ -1,0 +1,19 @@
+{
+  "name": "Lumina Atelier Booth — Rusdi & Risa",
+  "short_name": "R&R Booth",
+  "description": "Editorial Wedding Digital Photo Booth System for Rusdi & Risa",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

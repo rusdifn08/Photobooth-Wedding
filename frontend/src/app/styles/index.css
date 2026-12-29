@@ -1,0 +1,45 @@
+/* src/app/styles/index.css — Tailwind CSS v4.3 Oxide Engine */
+@import "tailwindcss";
+@import "./tokens.primitive.css";
+@import "./tokens.semantic.css";
+@import "./tokens.component.css";
+@import "./taste-grounds.css";
+
+@theme {
+  /* Editorial Font Families (Self-Hosted Variable WOFF2) */
+  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+
+  /* Semantic Color Utilities */
+  --color-canvas: var(--surface-canvas);
+  --color-elevated: var(--surface-elevated);
+  --color-subtle: var(--surface-subtle);
+  --color-darkroom: var(--surface-darkroom);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-brass: var(--accent-primary);
+  --color-on-brass: var(--ink-on-accent);
+  --color-hairline: var(--border-hairline);
+  --color-hairline-strong: var(--border-strong);
+  --color-ready: var(--status-ready);
+  --color-warning: var(--status-warning);
+  --color-danger: var(--status-danger);
+
+  /* Editorial Radii */
+  --radius-slot: 4px;
+  --radius-control: 8px;
+  --radius-card: 14px;
+  --radius-dock: 20px;
+
+  /* Kiosk Touch Target Minimums */
+  --spacing-touch-min: 3.5rem;
+  --spacing-touch-cta: 4rem;
+  --spacing-shutter: 5.5rem;
+
+  /* Ceremonial Motion Curves */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-shutter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-silk: cubic-bezier(0.45, 0, 0.15, 1);
+}

@@ -1,0 +1,166 @@
+{
+  "common": {
+    "coupleNames": "Rusdi & Risa",
+    "eyebrow": "The Wedding Of",
+    "dateDisplay": "29 December 2026",
+    "hashtag": "#RusdiRisaForever",
+    "venue": "Jakarta",
+    "back": "Back",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "done": "All Done",
+    "close": "Close",
+    "retry": "Try Again",
+    "saving": "Saving...",
+    "stepLabel": "{{current}} / {{total}} — {{label}}",
+    "themeLight": "Ivory Atelier",
+    "themeDark": "Ballroom Nocturne",
+    "offlineBadge": "Offline Mode",
+    "paperLowBadge": "Paper: {{count}}"
+  },
+  "attract": {
+    "headline": "Frame a Memory for Rusdi & Risa",
+    "subtitle": "Editorial portrait station & instant studio prints",
+    "cta": "Tap Anywhere to Begin",
+    "hint": "300 DPI studio prints & instant QR download"
+  },
+  "mode": {
+    "step": "Format",
+    "heading": "Choose Your Keepsake Format",
+    "subtitle": "Select one style to begin your portrait session.",
+    "strip": {
+      "title": "Classic Strip 2×6",
+      "meta": "3–4 Shots • Dual Cut & QR",
+      "desc": "The timeless photo strip printed in duplicate for sharing."
+    },
+    "postcard": {
+      "title": "Signature 4R",
+      "meta": "1–4 Shots • Editorial Print & QR",
+      "desc": "Magazine covers, wedding newspaper, Polaroid, and wish cards."
+    },
+    "boomerang": {
+      "title": "Boomerang GIF",
+      "meta": "2s Burst • Instant QR",
+      "desc": "Playful ping-pong loops ready to share on your phone."
+    },
+    "video": {
+      "title": "15s Video Wish",
+      "meta": "15 Seconds • Couple Archive",
+      "desc": "Leave a warm spoken blessing directly for Rusdi & Risa."
+    }
+  },
+  "template": {
+    "step": "Select Frame",
+    "heading": "Select Your Wedding Frame",
+    "subtitle": "Tap any card to preview your layout live.",
+    "cta": "Continue with This Frame",
+    "viewDeck": "Deck",
+    "viewGrid": "Grid",
+    "categories": {
+      "all": "All",
+      "classic-luxury": "Luxury",
+      "editorial-print": "Editorial",
+      "heritage-botanical": "Heritage",
+      "analog-instant": "Analog",
+      "modern-fun": "Modern"
+    }
+  },
+  "camera": {
+    "step": "Camera",
+    "hint": "Find Your Light & Tone",
+    "eyeLineCue": "Eyes on the Lens ↑",
+    "cta": "Start Capture",
+    "timerLabel": "Timer {{sec}}s",
+    "instant": "Instant",
+    "connecting": "Reconnecting the camera — just a moment please.",
+    "demoMode": "Studio Preview Active"
+  },
+  "capture": {
+    "poseCue": "Shot {{current}} of {{total}} — Give Us Your Best Smile!",
+    "retakeCue": "Retake Shot {{slot}} — Eyes on the Lens!",
+    "capturing": "Capturing...",
+    "recording": "Recording Wish..."
+  },
+  "review": {
+    "step": "Review",
+    "heading": "Love How These Turned Out?",
+    "subtitle": "Tap any frame if you'd like to retake just that shot.",
+    "retakeSlot": "Retake Shot {{slot}}",
+    "studioCta": "Decorate & Sign",
+    "fastTrackCta": "Print & Get QR Now"
+  },
+  "studio": {
+    "step": "Studio",
+    "heading": "Add Your Personal Touch",
+    "tabs": {
+      "filter": "Filter",
+      "sticker": "Stickers",
+      "signature": "Signature"
+    },
+    "inkLabel": "Select Ink",
+    "undo": "Undo",
+    "clear": "Clear",
+    "wishPlaceholder": "Write a short wish for the couple...",
+    "cta": "Finish & Print",
+    "rendering": "Crafting your studio-grade print..."
+  },
+  "delivery": {
+    "step": "Print & QR",
+    "heading": "Your Keepsake Is Ready",
+    "printTitle": "Studio Photo Print",
+    "copiesLabel": "Copies",
+    "printCta": "Print Now",
+    "printing": "Printing... ({{eta}}s)",
+    "printed": "Your print is ready in the tray!",
+    "qrTitle": "Save to Your Phone",
+    "qrCaption": "Scan with your phone camera to save instantly.",
+    "codeLabel": "Session Code",
+    "shareOptional": "Send via WhatsApp / Email (Optional)",
+    "sendCta": "Send Link",
+    "sentSuccess": "Link queued for delivery.",
+    "privacyToggle": "Display on Rusdi & Risa's reception screen",
+    "autoResetHint": "Next session in {{sec}} seconds"
+  },
+  "thankYou": {
+    "heading": "Thank You for Celebrating Rusdi & Risa",
+    "subtitle": "Wishing you a joyful evening ahead."
+  },
+  "liveWall": {
+    "title": "Rusdi & Risa",
+    "subtitle": "Moments Shared Together",
+    "featuredLabel": "Featured Moment",
+    "scanHint": "Capture your portrait at the booth",
+    "emptyTitle": "Gallery Opening Soon",
+    "emptySubtitle": "The first guest portraits will appear right here."
+  },
+  "admin": {
+    "title": "Operator Console",
+    "pinPrompt": "Enter Operator PIN",
+    "pinLocked": "Too many attempts. Try again in {{sec}} seconds.",
+    "wrongPin": "Incorrect PIN.",
+    "tabs": {
+      "health": "Health",
+      "printer": "Printer & Paper",
+      "theme": "Theme & Frames",
+      "gallery": "Session Gallery",
+      "sync": "Sync & Export"
+    },
+    "exportZip": "Download Full Archive (.ZIP)",
+    "reprint": "Reprint",
+    "forceSync": "Sync Now",
+    "resetRoll": "Reset Roll (+700)"
+  },
+  "idle": {
+    "heading": "Still with us? Your photos are safely kept.",
+    "cta": "Yes, I'm Still Here",
+    "countdown": "Returning automatically in {{sec}} seconds"
+  },
+  "errors": {
+    "offlineSaved": "Safely saved locally — your download link activates the moment signal returns.",
+    "paperOut": "The printer is refilling paper. Your digital photo is ready via the QR code.",
+    "cameraReconnect": "Reconnecting the camera — just a moment please.",
+    "boundaryTitle": "Preparing the Screen Again",
+    "boundarySubtitle": "Any photos already captured remain safely saved on this device.",
+    "boundaryCta": "Return to Start"
+  }
+}

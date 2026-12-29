@@ -1,0 +1,166 @@
+{
+  "common": {
+    "coupleNames": "Rusdi & Risa",
+    "eyebrow": "The Wedding Of",
+    "dateDisplay": "29 Desember 2026",
+    "hashtag": "#RusdiRisaForever",
+    "venue": "Jakarta",
+    "back": "Kembali",
+    "continue": "Lanjutkan",
+    "cancel": "Batal",
+    "done": "Selesai",
+    "close": "Tutup",
+    "retry": "Coba Lagi",
+    "saving": "Menyimpan...",
+    "stepLabel": "{{current}} / {{total}} — {{label}}",
+    "themeLight": "Ivory Atelier",
+    "themeDark": "Ballroom Nocturne",
+    "offlineBadge": "Mode Offline",
+    "paperLowBadge": "Kertas: {{count}}"
+  },
+  "attract": {
+    "headline": "Abadikan Momen Bersama Rusdi & Risa",
+    "subtitle": "Stasiun potret editorial & kenangan cetak instan",
+    "cta": "Sentuh Layar untuk Mulai",
+    "hint": "Cetak foto studio 300 DPI & unduh langsung lewat QR"
+  },
+  "mode": {
+    "step": "Pilih Gaya",
+    "heading": "Pilih Gaya Kenangan Anda",
+    "subtitle": "Sentuh satu format untuk memulai sesi potret.",
+    "strip": {
+      "title": "Classic Strip 2×6",
+      "meta": "3–4 Pose • Cetak Kembar & QR",
+      "desc": "Format strip ikonik yang langsung dipotong dua untuk berbagi."
+    },
+    "postcard": {
+      "title": "Signature 4R",
+      "meta": "1–4 Pose • Cetak Editorial & QR",
+      "desc": "Tata letak majalah, koran pernikahan, Polaroid, hingga kartu doa."
+    },
+    "boomerang": {
+      "title": "Boomerang GIF",
+      "meta": "Burst 2 Detik • QR Instan",
+      "desc": "Animasi putar-balik penuh tawa yang siap dibagikan ke ponsel."
+    },
+    "video": {
+      "title": "Ucapan Video 15d",
+      "meta": "15 Detik • Arsip Mempelai",
+      "desc": "Rekam doa dan salam hangat langsung untuk Rusdi & Risa."
+    }
+  },
+  "template": {
+    "step": "Pilih Bingkai",
+    "heading": "Pilih Bingkai Pilihan Anda",
+    "subtitle": "Sentuh kartu untuk melihat pratinjau langsung.",
+    "cta": "Gunakan Bingkai Ini",
+    "viewDeck": "Kipas",
+    "viewGrid": "Grid",
+    "categories": {
+      "all": "Semua",
+      "classic-luxury": "Luxury",
+      "editorial-print": "Editorial",
+      "heritage-botanical": "Heritage",
+      "analog-instant": "Analog",
+      "modern-fun": "Modern"
+    }
+  },
+  "camera": {
+    "step": "Kamera",
+    "hint": "Atur Posisi & Pilih Nuansa Warna",
+    "eyeLineCue": "Lihat ke Lensa Kamera ↑",
+    "cta": "Mulai Potret",
+    "timerLabel": "Timer {{sec}}d",
+    "instant": "Instan",
+    "connecting": "Menghubungkan ulang kamera sebentar — mohon tunggu sejenak.",
+    "demoMode": "Pratinjau Studio Aktif"
+  },
+  "capture": {
+    "poseCue": "Pose {{current}} dari {{total}} — Berikan Senyum Terbaik!",
+    "retakeCue": "Ulangi Pose {{slot}} — Lihat ke Lensa!",
+    "capturing": "Mengabadikan...",
+    "recording": "Merekam Ucapan..."
+  },
+  "review": {
+    "step": "Tinjau Pose",
+    "heading": "Puas dengan Hasilnya?",
+    "subtitle": "Ketuk foto mana saja jika ingin mengulang pose tersebut.",
+    "retakeSlot": "Ulangi Pose {{slot}}",
+    "studioCta": "Hias & Tanda Tangan",
+    "fastTrackCta": "Langsung Cetak & QR"
+  },
+  "studio": {
+    "step": "Studio",
+    "heading": "Sentuhan Akhir untuk Rusdi & Risa",
+    "tabs": {
+      "filter": "Filter",
+      "sticker": "Stiker",
+      "signature": "Tanda Tangan"
+    },
+    "inkLabel": "Pilih Tinta",
+    "undo": "Urungkan",
+    "clear": "Hapus",
+    "wishPlaceholder": "Tulis ucapan singkat untuk mempelai...",
+    "cta": "Simpan & Cetak",
+    "rendering": "Menyiapkan hasil cetak berkualitas studio..."
+  },
+  "delivery": {
+    "step": "Cetak & Unduh",
+    "heading": "Kenangan Anda Siap Dibawa Pulang",
+    "printTitle": "Cetak Foto Studio",
+    "copiesLabel": "Jumlah Lembar",
+    "printCta": "Cetak Sekarang",
+    "printing": "Mencetak... ({{eta}}d)",
+    "printed": "Foto siap diambil di nampan printer!",
+    "qrTitle": "Unduh ke Ponsel",
+    "qrCaption": "Pindai dengan kamera ponsel untuk menyimpan langsung.",
+    "codeLabel": "Kode Sesi",
+    "shareOptional": "Kirim via WhatsApp / Email (Opsional)",
+    "sendCta": "Kirim Tautan",
+    "sentSuccess": "Tautan masuk antrean kirim.",
+    "privacyToggle": "Tampilkan di layar utama resepsi Rusdi & Risa",
+    "autoResetHint": "Sesi berikutnya dalam {{sec}} detik"
+  },
+  "thankYou": {
+    "heading": "Terima Kasih Telah Merayakan Hari Bahagia Rusdi & Risa",
+    "subtitle": "Sampai jumpa di momen bahagia berikutnya."
+  },
+  "liveWall": {
+    "title": "Rusdi & Risa",
+    "subtitle": "Momen Bahagia Bersama",
+    "featuredLabel": "Sorotan Terbaru",
+    "scanHint": "Abadikan momen Anda di photo booth",
+    "emptyTitle": "Galeri Segera Hadir",
+    "emptySubtitle": "Potret pertama para tamu akan tampil di sini."
+  },
+  "admin": {
+    "title": "Konsol Operator WO",
+    "pinPrompt": "Masukkan PIN Operator",
+    "pinLocked": "Terlalu banyak percobaan. Coba lagi dalam {{sec}} detik.",
+    "wrongPin": "PIN tidak sesuai.",
+    "tabs": {
+      "health": "Kesehatan",
+      "printer": "Printer & Kertas",
+      "theme": "Tema & Bingkai",
+      "gallery": "Galeri Sesi",
+      "sync": "Sync & Ekspor"
+    },
+    "exportZip": "Unduh Semua Arsip (.ZIP)",
+    "reprint": "Cetak Ulang",
+    "forceSync": "Sinkronkan Sekarang",
+    "resetRoll": "Reset Gulungan (+700)"
+  },
+  "idle": {
+    "heading": "Masih di sini? Foto Anda tetap tersimpan aman.",
+    "cta": "Ya, Saya Masih Di Sini",
+    "countdown": "Kembali otomatis dalam {{sec}} detik"
+  },
+  "errors": {
+    "offlineSaved": "Foto tersimpan aman di perangkat — tautan unduhan aktif segera setelah sinyal kembali.",
+    "paperOut": "Printer sedang mengisi kertas baru. Anda tetap dapat mengunduh foto lewat QR di samping.",
+    "cameraReconnect": "Menghubungkan ulang kamera sebentar — mohon tunggu sejenak.",
+    "boundaryTitle": "Mohon Maaf, Sedang Menyiapkan Ulang Layar",
+    "boundarySubtitle": "Foto Anda yang sudah diambil tetap tersimpan aman di perangkat.",
+    "boundaryCta": "Kembali ke Layar Awal"
+  }
+}

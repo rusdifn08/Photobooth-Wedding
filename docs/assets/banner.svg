@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Lumina Atelier Booth — Rusdi &amp; Risa Wedding Digital Photo Booth">
+  <defs>
+    <linearGradient id="brassLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B89558" stop-opacity="0.15" />
+      <stop offset="50%" stop-color="#7A5C30" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#B89558" stop-opacity="0.15" />
+    </linearGradient>
+    <radialGradient id="paperGlow" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#FDFBF7" />
+      <stop offset="100%" stop-color="#F2ECE1" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#paperGlow)" />
+  <rect x="20" y="20" width="1160" height="260" fill="none" stroke="#7A5C30" stroke-width="1.2" stroke-opacity="0.32" />
+  <rect x="28" y="28" width="1144" height="244" fill="none" stroke="#7A5C30" stroke-width="0.7" stroke-opacity="0.22" />
+
+  <!-- Corner Optical Brackets -->
+  <path d="M44 64 L44 44 L64 44" fill="none" stroke="#7A5C30" stroke-width="1.5" stroke-opacity="0.65" />
+  <path d="M1136 44 L1156 44 L1156 64" fill="none" stroke="#7A5C30" stroke-width="1.5" stroke-opacity="0.65" />
+  <path d="M44 236 L44 256 L64 256" fill="none" stroke="#7A5C30" stroke-width="1.5" stroke-opacity="0.65" />
+  <path d="M1136 256 L1156 256 L1156 236" fill="none" stroke="#7A5C30" stroke-width="1.5" stroke-opacity="0.65" />
+
+  <!-- Monogram Crest -->
+  <circle cx="600" cy="76" r="24" fill="#FAF7F2" stroke="#7A5C30" stroke-width="1" stroke-opacity="0.55" />
+  <text x="600" y="82" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="500" fill="#1B1815" letter-spacing="1">
+    R<tspan font-style="italic" fill="#7A5C30">&amp;</tspan>R
+  </text>
+
+  <!-- Eyebrow -->
+  <text x="600" y="128" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#7A5C30" letter-spacing="4.2">
+    LUMINA ATELIER BOOTH — EDITION 2.0
+  </text>
+
+  <!-- Primary Wordmark -->
+  <text x="600" y="182" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="500" fill="#1B1815" letter-spacing="1">
+    Rusdi <tspan font-style="italic" font-weight="400" fill="#7A5C30">&amp;</tspan> Risa
+  </text>
+
+  <!-- Brass Diamond Rule -->
+  <line x1="360" y1="206" x2="582" y2="206" stroke="url(#brassLine)" stroke-width="1" />
+  <polygon points="600,201 605,206 600,211 595,206" fill="#7A5C30" />
+  <line x1="618" y1="206" x2="840" y2="206" stroke="url(#brassLine)" stroke-width="1" />
+
+  <!-- Subtitle -->
+  <text x="600" y="236" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="500" fill="#4E473F" letter-spacing="2.8">
+    EDITORIAL WEDDING DIGITAL PHOTO BOOTH  •  300 DPI  •  OFFLINE-FIRST PWA
+  </text>
+</svg>

@@ -1,0 +1,80 @@
+import { ArrowRight } from '@phosphor-icons/react';
+import { useTranslation } from 'react-i18next';
+import { getTemplateById, type PhotoboothTemplate } from '#entities/photobooth-template/index.ts';
+import { useWeddingEventStore } from '#entities/wedding-event/index.ts';
+import type { CaptureMode } from '#shared/contracts/index.ts';
+import { soundEngine } from '#shared/lib/index.ts';
+import { EditorialButton, EditorialHeading, KioskAtelierShell } from '#shared/ui/index.ts';
+import { FannedTemplateGallery } from '#widgets/fanned-template-gallery/index.ts';
+import { KioskSessionHeader } from '#widgets/kiosk-header/index.ts';
+
+export interface TemplateGalleryPageProps {
+  mode: CaptureMode;
+  selectedTemplateId: string;
+  onSelectTemplate: (templateId: string) => void;
+  onConfirm: (template: PhotoboothTemplate) => void;
+  onBack: () => void;
+  onSecretAdminTap?: () => void;
+}
+
+export function TemplateGalleryPage({
+  mode,
+  selectedTemplateId,
+  onSelectTemplate,
+  onConfirm,
+  onBack,
+  onSecretAdminTap,
+}: TemplateGalleryPageProps) {
+  const { t } = useTranslation();
+  const config = useWeddingEventStore((s) => s.config);
+  const activeTemplate = getTemplateById(selectedTemplateId);
+
+  return (
+    <KioskAtelierShell
+      header={
+        <KioskSessionHeader
+          step={{ current: 2, total: 5, label: t('template.step') }}
+          onBack={onBack}
+          onSecretAdminTap={onSecretAdminTap}
+        />
+      }
+      footer={
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4">
+          <div className="hidden sm:block">
+            <p className="font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+              {activeTemplate.layers.photoSlots.length} Pose • {activeTemplate.format.dpi} DPI
+            </p>
+            <p className="font-display text-xl font-medium text-ink">{activeTemplate.name}</p>
+          </div>
+          <EditorialButton
+            intent="primary"
+            size="lg"
+            rightIcon={<ArrowRight size={20} weight="regular" />}
+            onClick={() => {
+              soundEngine.playTap();
+              onConfirm(activeTemplate);
+            }}
+            className="w-full sm:w-auto"
+          >
+            {t('template.cta')}
+          </EditorialButton>
+        </div>
+      }
+    >
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6">
+        <EditorialHeading
+          scale="screen"
+          title={t('template.heading')}
+          subtitle={t('template.subtitle')}
+        />
+        <FannedTemplateGallery
+          mode={mode}
+          selectedTemplateId={selectedTemplateId}
+          disabledTemplateIds={config.disabledTemplateIds}
+          coupleNames={config.coupleNames}
+          onSelectTemplate={onSelectTemplate}
+        />
+      </div>
+    </KioskAtelierShell>
+  );
+}

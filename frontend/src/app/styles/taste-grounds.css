@@ -1,0 +1,125 @@
+/* Tactile Material Grounds, Optical Framing & Kiosk Hardening */
+
+/* Kiosk touch and viewport stability */
+html,
+body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.kiosk-lock {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ground 01 — Cotton Rag Paper (Light / Ivory Atelier) */
+.ground-cotton-rag {
+  position: relative;
+  background-color: var(--surface-canvas);
+  background-image:
+    radial-gradient(ellipse 90% 65% at 50% 0%, rgba(253, 251, 247, 0.85), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 50% 100%, var(--ambient-paper-glow), transparent 75%);
+}
+
+/* Ground 02 — Obsidian Linen Weave (Dark / Ballroom Nocturne) */
+[data-theme="ballroom-nocturne"] .ground-cotton-rag,
+.ground-obsidian-linen {
+  background-color: var(--surface-canvas);
+  background-image:
+    radial-gradient(ellipse 85% 50% at 50% 0%, rgba(212, 180, 122, 0.08), transparent 70%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(246, 241, 231, 0.018) 0px,
+      rgba(246, 241, 231, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(246, 241, 231, 0.015) 0px,
+      rgba(246, 241, 231, 0.015) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Ground 03 — Subtle SVG Cotton Noise Overlay */
+.paper-grain-overlay {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+}
+
+[data-theme="ballroom-nocturne"] .paper-grain-overlay {
+  opacity: 0.055;
+  mix-blend-mode: screen;
+}
+
+/* Architectural Ruled Safe-Grid Guides */
+.ground-architectural-ruled {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--border-hairline) 42%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--border-hairline) 42%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 72px 72px;
+}
+
+/* Gallery Optical Photo Framing (1px inner light ring) */
+.optical-photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: var(--ambient-penumbra);
+}
+
+.optical-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+/* Editorial Hairline Surface Elevation */
+.atelier-card {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--ambient-penumbra);
+}
+
+/* Quiet Smoked Glass HUD (exclusively for Live Camera overlays) */
+.hud-smoked-glass {
+  background: var(--hud-bg);
+  backdrop-filter: blur(var(--hud-blur));
+  -webkit-backdrop-filter: blur(var(--hud-blur));
+  border: var(--hud-border);
+  border-radius: var(--hud-radius);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+}

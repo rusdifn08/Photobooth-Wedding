@@ -1,0 +1,45 @@
+/* Tier 1 — Primitive Design Tokens (Rusdi & Risa Editorial Atelier) */
+:root {
+  /* Ivory / Paper */
+  --primitive-ivory-50: #fdfbf7;
+  --primitive-ivory-100: #faf7f2;
+  --primitive-ivory-200: #f2ece1;
+  --primitive-ivory-300: #e5dccb;
+
+  /* Obsidian / Stone / Ink */
+  --primitive-stone-400: #9a9183;
+  --primitive-stone-500: #6b6359;
+  --primitive-stone-700: #4e473f;
+  --primitive-obsidian-800: #24211e;
+  --primitive-obsidian-900: #1b1916;
+  --primitive-obsidian-950: #12110f;
+
+  /* Wedding Brass */
+  --primitive-brass-300: #e4cca0;
+  --primitive-brass-400: #d4b47a;
+  --primitive-brass-500: #b28e52;
+  --primitive-brass-600: #7a5c30;
+  --primitive-brass-700: #6e532c;
+
+  /* Botanical & Status Pigments */
+  --primitive-sage-300: #9bc098;
+  --primitive-sage-600: #3d543e;
+  --primitive-rose-400: #e58b80;
+  --primitive-rose-700: #9e3830;
+  --primitive-amber-400: #e5b567;
+  --primitive-amber-700: #8f5a12;
+
+  /* Z-Index Layering Architecture */
+  --z-base: 0;
+  --z-fx: 10;
+  --z-hud: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+  --z-flash: 50;
+  --z-toast: 60;
+
+  /* Ceremonial Motion Curves */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-shutter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-silk: cubic-bezier(0.45, 0, 0.15, 1);
+}

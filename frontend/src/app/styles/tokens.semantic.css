@@ -1,0 +1,65 @@
+/* Tier 2 — Semantic Design Tokens (Dual-Mode Venue Calibration) */
+:root,
+[data-theme="ivory-atelier"] {
+  color-scheme: light;
+  --surface-canvas: var(--primitive-ivory-100);
+  --surface-elevated: var(--primitive-ivory-50);
+  --surface-subtle: var(--primitive-ivory-200);
+  --surface-darkroom: var(--primitive-obsidian-950);
+
+  --ink-primary: #1b1815;
+  --ink-secondary: var(--primitive-stone-700);
+  --ink-muted: var(--primitive-stone-500);
+  --accent-primary: var(--primitive-brass-600);
+  --ink-on-accent: var(--primitive-ivory-50);
+
+  --border-hairline: rgba(122, 92, 48, 0.22);
+  --border-strong: rgba(27, 24, 21, 0.32);
+
+  --status-ready: var(--primitive-sage-600);
+  --status-warning: var(--primitive-amber-700);
+  --status-danger: var(--primitive-rose-700);
+
+  --ambient-penumbra: 0 12px 32px -18px rgba(27, 24, 21, 0.18);
+  --ambient-paper-glow: rgba(218, 204, 182, 0.2);
+}
+
+[data-theme="ballroom-nocturne"] {
+  color-scheme: dark;
+  --surface-canvas: var(--primitive-obsidian-950);
+  --surface-elevated: var(--primitive-obsidian-900);
+  --surface-subtle: var(--primitive-obsidian-800);
+  --surface-darkroom: var(--primitive-obsidian-950);
+
+  --ink-primary: #f6f1e7;
+  --ink-secondary: #c7bfaf;
+  --ink-muted: var(--primitive-stone-400);
+  --accent-primary: var(--primitive-brass-400);
+  --ink-on-accent: #141311;
+
+  --border-hairline: rgba(212, 180, 122, 0.2);
+  --border-strong: rgba(246, 241, 231, 0.3);
+
+  --status-ready: var(--primitive-sage-300);
+  --status-warning: var(--primitive-amber-400);
+  --status-danger: var(--primitive-rose-400);
+
+  --ambient-penumbra: 0 16px 40px -20px rgba(0, 0, 0, 0.55);
+  --ambient-paper-glow: rgba(212, 180, 122, 0.08);
+}
+
+/* Darkroom Isolation Contract — always neutral dark regardless of venue theme */
+.darkroom-stage {
+  --surface-canvas: var(--primitive-obsidian-950);
+  --surface-elevated: var(--primitive-obsidian-900);
+  --surface-subtle: var(--primitive-obsidian-800);
+  --ink-primary: #f6f1e7;
+  --ink-secondary: #c7bfaf;
+  --ink-muted: var(--primitive-stone-400);
+  --accent-primary: var(--primitive-brass-400);
+  --ink-on-accent: #141311;
+  --border-hairline: rgba(246, 241, 231, 0.16);
+  --border-strong: rgba(246, 241, 231, 0.32);
+  background-color: #11100e;
+  color: #f6f1e7;
+}

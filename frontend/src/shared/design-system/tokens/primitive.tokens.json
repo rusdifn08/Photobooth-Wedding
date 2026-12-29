@@ -1,0 +1,71 @@
+{
+  "color": {
+    "ivory": {
+      "50": { "hex": "#FDFBF7", "oklch": "oklch(0.988 0.006 84)" },
+      "100": { "hex": "#FAF7F2", "oklch": "oklch(0.975 0.009 80)" },
+      "200": { "hex": "#F2ECE1", "oklch": "oklch(0.943 0.015 78)" },
+      "300": { "hex": "#E5DCCB", "oklch": "oklch(0.896 0.022 76)" }
+    },
+    "stone": {
+      "400": { "hex": "#9A9183", "oklch": "oklch(0.658 0.020 75)" },
+      "500": { "hex": "#6B6359", "oklch": "oklch(0.502 0.018 70)" },
+      "700": { "hex": "#4E473F", "oklch": "oklch(0.398 0.016 64)" }
+    },
+    "obsidian": {
+      "800": { "hex": "#24211E", "oklch": "oklch(0.248 0.009 60)" },
+      "900": { "hex": "#1B1916", "oklch": "oklch(0.212 0.008 58)" },
+      "950": { "hex": "#12110F", "oklch": "oklch(0.174 0.006 55)" }
+    },
+    "brass": {
+      "300": { "hex": "#E4CCA0", "oklch": "oklch(0.848 0.068 82)" },
+      "400": { "hex": "#D4B47A", "oklch": "oklch(0.785 0.088 80)" },
+      "500": { "hex": "#B28E52", "oklch": "oklch(0.668 0.095 78)" },
+      "600": { "hex": "#7A5C30", "oklch": "oklch(0.495 0.084 74)" },
+      "700": { "hex": "#6E532C", "oklch": "oklch(0.456 0.075 72)" }
+    },
+    "sage": {
+      "300": { "hex": "#9BC098", "oklch": "oklch(0.768 0.058 142)" },
+      "600": { "hex": "#3D543E", "oklch": "oklch(0.425 0.048 144)" }
+    },
+    "rose": {
+      "400": { "hex": "#E58B80", "oklch": "oklch(0.708 0.106 28)" },
+      "700": { "hex": "#9E3830", "oklch": "oklch(0.468 0.132 26)" }
+    },
+    "amber": {
+      "400": { "hex": "#E5B567", "oklch": "oklch(0.798 0.112 78)" },
+      "700": { "hex": "#8F5A12", "oklch": "oklch(0.506 0.118 68)" }
+    }
+  },
+  "spacing": {
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "6": "24px",
+    "8": "32px",
+    "12": "48px",
+    "16": "64px"
+  },
+  "radius": {
+    "none": "0px",
+    "xs": "4px",
+    "sm": "8px",
+    "md": "14px",
+    "lg": "20px",
+    "full": "9999px"
+  },
+  "zIndex": {
+    "base": 0,
+    "fx": 10,
+    "hud": 20,
+    "overlay": 30,
+    "modal": 40,
+    "flash": 50,
+    "toast": 60
+  },
+  "motion": {
+    "editorial": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "shutter": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "silk": "cubic-bezier(0.45, 0, 0.15, 1)"
+  }
+}

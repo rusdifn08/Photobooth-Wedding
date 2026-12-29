@@ -1,0 +1,28 @@
+/* Tier 3 — Component Tokens */
+:root {
+  --btn-primary-bg: var(--accent-primary);
+  --btn-primary-ink: var(--ink-on-accent);
+  --btn-primary-min-h: 64px;
+  --btn-primary-highlight: rgba(255, 255, 255, 0.18);
+
+  --shutter-size: 88px;
+  --shutter-core-size: 70px;
+  --shutter-ring-width: 4px;
+  --shutter-ring-color: rgba(253, 251, 247, 0.92);
+  --shutter-core-bg: #fdfbf7;
+  --shutter-flash-color: #fffdf9;
+
+  --hud-bg: rgba(18, 17, 15, 0.72);
+  --hud-blur: 18px;
+  --hud-border: 1px solid rgba(246, 241, 231, 0.16);
+  --hud-radius: 20px;
+
+  --tpl-card-radius: 10px;
+  --tpl-card-border-active: 2px solid var(--accent-primary);
+  --tpl-card-shadow: var(--ambient-penumbra);
+
+  /* QR Monogram Card is always bright cotton paper for instant mobile camera lock */
+  --qr-surface: #fdfbf7;
+  --qr-ink: #141311;
+  --qr-size: 256px;
+}
