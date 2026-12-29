@@ -18,6 +18,9 @@ coverage/
 **/.env.local
 **/.env.*.local
 
+# Nested standalone backend repository
+backend/
+
 # Logs & OS junk
 *.log
 npm-debug.log*
