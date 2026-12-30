@@ -43,3 +43,12 @@
   --ease-shutter: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-silk: cubic-bezier(0.45, 0, 0.15, 1);
 }
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

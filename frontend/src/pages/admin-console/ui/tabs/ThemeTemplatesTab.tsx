@@ -1,12 +1,12 @@
 ﻿import { Moon, Sun } from '@phosphor-icons/react';
 import { useTheme } from '#app/providers/ThemeProvider.tsx';
-import { TEMPLATE_REGISTRY } from '#entities/photobooth-template/index.ts';
+import { TEMPLATE_REGISTRY, TemplateArtworkPreview } from '#entities/photobooth-template/index.ts';
 import { useWeddingEventStore } from '#entities/wedding-event/index.ts';
 import type { CaptureMode } from '#shared/contracts/index.ts';
 
 const MODE_LABELS: Record<CaptureMode, string> = {
-  strip_2x6: 'Classic Strip 2Ã—6',
-  postcard_4r: 'Signature 4R',
+  strip_2x6: 'Classic Strip 2×6',
+  postcard_4r: 'Signature Portrait',
   boomerang_gif: 'Boomerang GIF',
   video_greeting: '15s Video Wish',
 };
@@ -77,9 +77,9 @@ export function ThemeTemplatesTab() {
         </div>
       </section>
 
-      <section className="atelier-card rounded-[12px] p-5">
+      <section className="atelier-card rounded-[12px] p-4 sm:p-5">
         <h3 className="font-sans text-sm font-semibold text-ink">
-          Koleksi 17 Template Rusdi &amp; Risa
+          Koleksi {TEMPLATE_REGISTRY.length} Template Rusdi &amp; Risa
         </h3>
         <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
           {TEMPLATE_REGISTRY.map((tpl) => {
@@ -90,17 +90,28 @@ export function ThemeTemplatesTab() {
                 type="button"
                 aria-pressed={enabled}
                 onClick={() => toggleTemplateEnabled(tpl.id)}
-                className={`flex min-h-14 cursor-pointer items-center justify-between rounded-[8px] border px-4 text-left transition-colors ${
+                className={`flex min-h-16 cursor-pointer items-center justify-between gap-3 rounded-[10px] border px-3 py-2 text-left transition-colors ${
                   enabled
                     ? 'border-hairline-strong bg-elevated text-ink'
                     : 'border-hairline bg-subtle text-ink-muted opacity-65'
                 }`}
               >
-                <div>
-                  <p className="font-sans text-sm font-semibold">{tpl.name}</p>
-                  <p className="font-mono text-[10px] tracking-wider uppercase">{tpl.category}</p>
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-12 w-10 shrink-0 items-center justify-center rounded-[4px] bg-subtle p-0.5">
+                    <TemplateArtworkPreview
+                      template={tpl}
+                      useThumbnail
+                      className="h-full w-auto max-w-full rounded-[2px]"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate font-sans text-sm font-semibold">{tpl.name}</p>
+                    <p className="font-mono text-[10px] tracking-wider uppercase">
+                      {tpl.collectionLabel} • {tpl.layers.photoSlots.length} Pose
+                    </p>
+                  </div>
                 </div>
-                <span className="font-mono text-xs font-semibold text-brass">
+                <span className="shrink-0 font-mono text-[11px] font-semibold text-brass">
                   {enabled ? 'AKTIF' : 'NONAKTIF'}
                 </span>
               </button>

@@ -22,10 +22,10 @@ export function CameraControlsBar({
     <div className={cn('flex items-center gap-2', className)}>
       <fieldset
         aria-label="Countdown timer"
-        className="m-0 inline-flex min-h-14 items-center gap-1 rounded-[10px] border border-[#F6F1E7]/18 bg-[#12110F]/65 p-1"
+        className="m-0 inline-flex min-h-10 items-center gap-0.5 rounded-[10px] border border-[#F6F1E7]/18 bg-[#12110F]/65 p-1 sm:min-h-14 sm:gap-1"
       >
-        <span className="px-2 text-[#D4B47A]">
-          <Timer size={18} weight="light" />
+        <span className="px-1.5 text-[#D4B47A] sm:px-2">
+          <Timer size={16} weight="light" className="sm:h-[18px] sm:w-[18px]" />
         </span>
         {TIMER_OPTIONS.map((sec) => {
           const active = timerSeconds === sec;
@@ -36,7 +36,7 @@ export function CameraControlsBar({
               aria-pressed={active}
               onClick={() => onTimerChange(sec)}
               className={cn(
-                'min-h-11 min-w-12 cursor-pointer rounded-[8px] px-2.5 font-mono text-xs font-medium transition-colors',
+                'min-h-8 min-w-9 cursor-pointer rounded-[7px] px-1.5 font-mono text-[11px] font-medium transition-colors sm:min-h-11 sm:min-w-12 sm:rounded-[8px] sm:px-2.5 sm:text-xs',
                 active ? 'bg-[#D4B47A] text-[#141311]' : 'text-[#C7BFAF] hover:text-[#FDFBF7]',
               )}
             >
@@ -52,13 +52,13 @@ export function CameraControlsBar({
         aria-pressed={mirrorPreview}
         onClick={onMirrorToggle}
         className={cn(
-          'inline-flex h-14 w-14 cursor-pointer items-center justify-center rounded-[10px] border transition-colors',
+          'inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[10px] border transition-colors sm:h-14 sm:w-14',
           mirrorPreview
             ? 'border-[#D4B47A] bg-[#D4B47A]/20 text-[#E4CCA0]'
             : 'border-[#F6F1E7]/18 bg-[#12110F]/65 text-[#C7BFAF]',
         )}
       >
-        <FlipHorizontal size={20} weight="regular" />
+        <FlipHorizontal size={18} weight="regular" className="sm:h-5 sm:w-5" />
       </button>
     </div>
   );

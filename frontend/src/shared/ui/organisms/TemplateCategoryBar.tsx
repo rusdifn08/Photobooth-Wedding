@@ -30,8 +30,8 @@ export function TemplateCategoryBar({
   className,
 }: TemplateCategoryBarProps) {
   return (
-    <div className={cn('flex flex-wrap items-center justify-between gap-3', className)}>
-      <div className="scrollbar-none flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-1 sm:gap-2">
+    <div className={cn('flex items-center justify-between gap-2.5 sm:gap-3', className)}>
+      <div className="scrollbar-none flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-0.5 sm:gap-2">
         {categories.map((cat) => {
           const active = cat.id === activeCategory;
           return (
@@ -41,7 +41,7 @@ export function TemplateCategoryBar({
               aria-pressed={active}
               onClick={() => onCategoryChange(cat.id)}
               className={cn(
-                'inline-flex min-h-10 shrink-0 cursor-pointer items-center rounded-[8px] border px-3 font-sans text-xs font-medium transition-colors active:scale-[0.97] sm:min-h-14 sm:px-4 sm:text-sm',
+                'inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded-[8px] border px-3 font-sans text-xs font-medium transition-colors active:scale-[0.97] sm:min-h-11 sm:px-4 sm:text-sm',
                 active
                   ? 'border-brass bg-brass text-on-brass'
                   : 'border-hairline bg-elevated text-ink-secondary hover:border-hairline-strong hover:text-ink',
@@ -55,14 +55,14 @@ export function TemplateCategoryBar({
 
       <fieldset
         aria-label="Gallery view mode"
-        className="m-0 inline-flex min-h-10 shrink-0 items-center rounded-[8px] border border-hairline bg-subtle p-1 sm:min-h-14"
+        className="m-0 hidden min-h-11 shrink-0 items-center rounded-[8px] border border-hairline bg-subtle p-1 lg:inline-flex"
       >
         <button
           type="button"
           aria-pressed={viewMode === 'deck'}
           onClick={() => onViewModeChange('deck')}
           className={cn(
-            'inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-[6px] px-3 font-sans text-xs font-semibold transition-colors',
+            'inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[6px] px-3 font-sans text-xs font-semibold transition-colors',
             viewMode === 'deck' ? 'bg-elevated text-ink shadow-xs' : 'text-ink-muted',
           )}
         >
@@ -74,7 +74,7 @@ export function TemplateCategoryBar({
           aria-pressed={viewMode === 'grid'}
           onClick={() => onViewModeChange('grid')}
           className={cn(
-            'inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-[6px] px-3 font-sans text-xs font-semibold transition-colors',
+            'inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[6px] px-3 font-sans text-xs font-semibold transition-colors',
             viewMode === 'grid' ? 'bg-elevated text-ink shadow-xs' : 'text-ink-muted',
           )}
         >

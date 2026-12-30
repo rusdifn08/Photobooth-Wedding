@@ -24,7 +24,7 @@ describe('useWeddingEventStore', () => {
   });
 
   it('toggles template availability on and off', () => {
-    const id = 'rr-ivory-gold-strip-01';
+    const id = 'rr-sage-mauve-strip-3';
     expect(useWeddingEventStore.getState().isTemplateEnabled(id)).toBe(true);
     useWeddingEventStore.getState().toggleTemplateEnabled(id);
     expect(useWeddingEventStore.getState().isTemplateEnabled(id)).toBe(false);

@@ -55,7 +55,7 @@ export function SlotBadgeThumbnail({
         <button
           type="button"
           onClick={() => onRetake(slotIndex)}
-          className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] border border-hairline bg-elevated px-3 font-sans text-xs font-semibold text-ink transition-colors hover:border-hairline-strong hover:bg-subtle active:scale-[0.97]"
+          className="inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] border border-hairline bg-elevated px-3 font-sans text-xs font-semibold text-ink transition-colors hover:border-hairline-strong hover:bg-subtle active:scale-[0.97] sm:min-h-12"
         >
           <ArrowCounterClockwise size={16} weight="regular" className="text-brass" />
           <span>{retakeLabel ?? `Pose ${numLabel}`}</span>

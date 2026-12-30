@@ -5,19 +5,8 @@ import type {
   PhotoboothTemplate,
   PhotoSlotSpec,
 } from '../model/template.types.ts';
-import {
-  drawHeritageAndAnalogBackgroundMotif,
-  drawHeritageAndAnalogForegroundMotif,
-} from './motifs/renderHeritageAndAnalogMotifs.ts';
-import {
-  type AnyCanvas2D,
-  drawLuxuryAndPrintBackgroundMotif,
-  drawLuxuryAndPrintForegroundMotif,
-} from './motifs/renderLuxuryAndPrintMotifs.ts';
-import {
-  drawTicketStubBackgroundMotif,
-  drawTicketStubForegroundMotif,
-} from './motifs/renderTicketStubMotif.ts';
+
+export type AnyCanvas2D = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 
 export type DrawablePhotoSource = CanvasImageSource & {
   width: number;
@@ -33,6 +22,7 @@ export interface TemplateRenderOptions {
   template: PhotoboothTemplate;
   variables: EventTemplateVariables;
   photos: Array<DrawablePhotoSource | null | undefined>;
+  overlayImage?: DrawablePhotoSource | null;
   signatures?: SignaturePathOverlay[];
   printGammaLift?: number;
 }
@@ -102,21 +92,18 @@ function drawSpacedText(ctx: AnyCanvas2D, spec: DynamicTextSpec, text: string): 
 }
 
 /**
- * Renders any Rusdi & Risa template to a Canvas2D or OffscreenCanvas2D at full 300 DPI.
+ * Renders any Rusdi & Risa PNG-overlay template to a Canvas2D or OffscreenCanvas2D at 300 DPI.
+ * Order: background -> clipped cover-cropped photos -> PNG frame overlay -> dynamic texts -> signatures.
  */
 export function renderTemplateToContext(ctx: AnyCanvas2D, options: TemplateRenderOptions): void {
-  const { template, variables, photos, signatures } = options;
+  const { template, variables, photos, overlayImage, signatures } = options;
   const { widthPx: w, heightPx: h } = template.format;
 
   ctx.save();
   ctx.fillStyle = template.layers.background.color;
   ctx.fillRect(0, 0, w, h);
 
-  drawLuxuryAndPrintBackgroundMotif(ctx, template);
-  drawHeritageAndAnalogBackgroundMotif(ctx, template);
-  drawTicketStubBackgroundMotif(ctx, template);
-
-  // Photo Slots
+  // 1. Photo Slots (positioned behind the transparent cutout PNG frame)
   for (const slot of template.layers.photoSlots) {
     const photo = photos[slot.index];
     ctx.save();
@@ -145,25 +132,20 @@ export function renderTemplateToContext(ctx: AnyCanvas2D, options: TemplateRende
       ctx.globalAlpha = 1;
     }
     ctx.restore();
-
-    if (slot.borderStroke) {
-      traceSlotClipPath(ctx, slot);
-      ctx.strokeStyle = slot.borderStroke.color;
-      ctx.lineWidth = slot.borderStroke.widthPx;
-      ctx.stroke();
-    }
     ctx.restore();
   }
 
-  drawLuxuryAndPrintForegroundMotif(ctx, template);
-  drawHeritageAndAnalogForegroundMotif(ctx, template);
-  drawTicketStubForegroundMotif(ctx, template);
+  // 2. Transparent-cutout PNG frame overlay on top of photos
+  if (overlayImage && overlayImage.width > 0 && overlayImage.height > 0) {
+    ctx.drawImage(overlayImage, 0, 0, w, h);
+  }
 
+  // 3. Optional dynamic texts
   for (const textSpec of template.layers.dynamicTexts) {
     drawSpacedText(ctx, textSpec, interpolateTemplateText(textSpec.content, variables));
   }
 
-  // Optional freehand signature vector paths
+  // 4. Optional freehand signature vector paths
   if (signatures && signatures.length > 0 && typeof Path2D !== 'undefined') {
     for (const sig of signatures) {
       if (!sig.pathData) continue;

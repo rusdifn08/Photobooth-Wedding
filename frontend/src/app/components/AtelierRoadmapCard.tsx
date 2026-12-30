@@ -22,8 +22,8 @@ const SESSION_ROADMAP: RoadmapSession[] = [
   },
   {
     id: 3,
-    title: 'Entities & 17 Templates',
-    scope: 'Zod v4 Registry, 17 Declarative Presets & 300 DPI Artwork Engine',
+    title: 'Entities & 6 PNG Frames',
+    scope: 'Zod v4 Registry, Transparent PNG Cutout Overlays & 300 DPI Engine',
     done: true,
   },
   {
@@ -35,7 +35,7 @@ const SESSION_ROADMAP: RoadmapSession[] = [
   {
     id: 5,
     title: 'Widgets & Kiosk Pages',
-    scope: 'Konva Studio, Signature Pad, TanStack Router, Screens 01â€“09',
+    scope: 'Konva Studio, Signature Pad, TanStack Router, Screens 01–09',
     done: true,
   },
   {

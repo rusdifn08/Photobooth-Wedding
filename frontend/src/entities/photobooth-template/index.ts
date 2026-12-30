@@ -1,4 +1,5 @@
 export {
+  DEFAULT_TEMPLATE_ID,
   getTemplateById,
   getTemplatesByCategory,
   getTemplatesByMode,
@@ -13,23 +14,23 @@ export {
   type TemplateRenderOptions,
 } from './lib/templateCanvasRenderer.ts';
 export {
-  ArtworkMotifSchema,
   DynamicTextSchema,
   PhotoboothTemplateSchema,
   PhotoSlotSchema,
   type SafeZoneValidationResult,
   SignatureZoneSchema,
+  TemplateAssetsSchema,
   TemplateCategorySchema,
   TemplateFormatTypeSchema,
   validateTemplateSafeZones,
 } from './model/template.schema.ts';
 export type {
-  ArtworkMotif,
   DynamicTextSpec,
   EventTemplateVariables,
   PhotoboothTemplate,
   PhotoSlotSpec,
   SignatureZoneSpec,
+  TemplateAssets,
   TemplateCategory,
   TemplateFormatType,
 } from './model/template.types.ts';

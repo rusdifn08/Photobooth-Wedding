@@ -200,7 +200,7 @@ export function CaptureBoothPage({
               setFilterId(id);
             }}
           />
-          <div className="flex flex-col items-center gap-3 pt-1 sm:flex-row sm:justify-between sm:gap-4">
+          <div className="flex flex-row items-center justify-between gap-2 pt-0.5 sm:gap-4 sm:pt-1">
             <CameraControlsBar
               timerSeconds={timerSeconds}
               mirrorPreview={mirrorPreview}
@@ -221,6 +221,7 @@ export function CaptureBoothPage({
               onClick={() => {
                 void handleStartSequence();
               }}
+              className="shrink-0"
             />
 
             <div className="hidden w-36 justify-end sm:flex">

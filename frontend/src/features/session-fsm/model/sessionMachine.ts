@@ -1,4 +1,5 @@
 import { assign, setup } from 'xstate';
+import { DEFAULT_TEMPLATE_ID } from '#entities/photobooth-template/index.ts';
 import type { CaptureMode } from '#shared/contracts/index.ts';
 
 export interface SessionContext {
@@ -35,7 +36,7 @@ const INITIAL_CONTEXT: SessionContext = {
   sessionId: null,
   shortCode: null,
   mode: 'strip_2x6',
-  templateId: 'rr-ivory-gold-strip-01',
+  templateId: DEFAULT_TEMPLATE_ID,
   totalSlots: 3,
   capturedSlotCount: 0,
   retakeSlotIndex: null,

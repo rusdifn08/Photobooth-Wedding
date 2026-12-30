@@ -2,7 +2,7 @@
   "common": {
     "coupleNames": "Rusdi & Risa",
     "eyebrow": "The Wedding Of",
-    "dateDisplay": "29 December 2026",
+    "dateDisplay": "18 January 2027",
     "hashtag": "#RusdiRisaForever",
     "venue": "Jakarta",
     "back": "Back",
@@ -30,13 +30,13 @@
     "subtitle": "Select one style to begin your portrait session.",
     "strip": {
       "title": "Classic Strip 2×6",
-      "meta": "3–4 Shots • Dual Cut & QR",
-      "desc": "The timeless photo strip printed in duplicate for sharing."
+      "meta": "3 Shots • Dual Cut & QR",
+      "desc": "Timeless 3-pose photo strip printed in duplicate for sharing."
     },
     "postcard": {
-      "title": "Signature 4R",
-      "meta": "1–4 Shots • Editorial Print & QR",
-      "desc": "Magazine covers, wedding newspaper, Polaroid, and wish cards."
+      "title": "Signature Portrait",
+      "meta": "1–2 Shots • Portrait & Duo",
+      "desc": "Single portrait and 2-pose duo frames in Sage & Mauve or Blush & Sky."
     },
     "boomerang": {
       "title": "Boomerang GIF",
@@ -56,13 +56,12 @@
     "cta": "Continue with This Frame",
     "viewDeck": "Deck",
     "viewGrid": "Grid",
+    "allFormats": "All Formats",
+    "modeOnly": "Mode Only",
     "categories": {
       "all": "All",
-      "classic-luxury": "Luxury",
-      "editorial-print": "Editorial",
-      "heritage-botanical": "Heritage",
-      "analog-instant": "Analog",
-      "modern-fun": "Modern"
+      "sage-mauve": "Sage & Mauve",
+      "blush-sky": "Blush & Sky"
     }
   },
   "camera": {

@@ -35,6 +35,16 @@ async function loadImageElement(blob: Blob): Promise<HTMLImageElement> {
   }
 }
 
+async function loadImageFromUrl(url: string): Promise<HTMLImageElement> {
+  return new Promise<HTMLImageElement>((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('Failed to load template overlay image'));
+    img.src = url;
+  });
+}
+
 async function renderOnMainThread(
   template: PhotoboothTemplate,
   variables: EventTemplateVariables,
@@ -42,7 +52,10 @@ async function renderOnMainThread(
   signatures?: SignaturePathOverlay[],
 ): Promise<RenderCompositeResult> {
   const { widthPx: w, heightPx: h, printDuplicateTo4R } = template.format;
-  const images = await Promise.all(slotBlobs.map((b) => (b ? loadImageElement(b) : null)));
+  const [overlayImage, ...images] = await Promise.all([
+    loadImageFromUrl(template.assets.overlayUrl),
+    ...slotBlobs.map((b) => (b ? loadImageElement(b) : Promise.resolve(null))),
+  ]);
 
   const singleCanvas = document.createElement('canvas');
   singleCanvas.width = w;
@@ -56,6 +69,7 @@ async function renderOnMainThread(
     template,
     variables,
     photos: images,
+    overlayImage,
     signatures,
   });
 

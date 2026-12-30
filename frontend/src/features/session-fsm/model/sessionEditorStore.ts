@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { SignatureStroke } from '#entities/guest-wish/index.ts';
+import { DEFAULT_TEMPLATE_ID } from '#entities/photobooth-template/index.ts';
 import type { CaptureMode } from '#shared/contracts/index.ts';
 import { blobManager } from '#shared/lib/index.ts';
 
@@ -67,7 +68,7 @@ const EMPTY_STATE = {
   sessionId: null as string | null,
   shortCode: null as string | null,
   mode: 'strip_2x6' as CaptureMode,
-  templateId: 'rr-ivory-gold-strip-01',
+  templateId: DEFAULT_TEMPLATE_ID,
   filterId: 'natural-true',
   timerSeconds: 3 as 0 | 3 | 5,
   capturedSlots: {} as Record<number, CapturedSlotEntry>,

@@ -1,39 +1,18 @@
 import { z } from 'zod';
 import { BLEED_PX, PRINT_DPI, SAFE_MARGIN_PX } from '#shared/config/index.ts';
 
-export const TemplateCategorySchema = z.enum([
-  'classic-luxury',
-  'editorial-print',
-  'heritage-botanical',
-  'analog-instant',
-  'modern-fun',
-]);
+export const TemplateCategorySchema = z.enum(['sage-mauve', 'blush-sky']);
 
 export const TemplateFormatTypeSchema = z.enum([
   'strip_2x6',
+  'duo_portrait',
   'postcard_4r_portrait',
-  'postcard_4r_landscape',
 ]);
 
-export const ArtworkMotifSchema = z.enum([
-  'double-brass-frame',
-  'nocturne-gold-foil',
-  'silk-ribbon-arch',
-  'newspaper-masthead',
-  'vogue-cover',
-  'swiss-gallery',
-  'botanical-sage',
-  'batik-kawung',
-  'archway-floral',
-  'polaroid-classic',
-  'film-sprockets',
-  'vintage-postcard',
-  'scrapbook-tape',
-  'chrome-sparkle',
-  'duotone-quadrants',
-  'guestbook-ruled',
-  'ticket-stub-maroon',
-]);
+export const TemplateAssetsSchema = z.object({
+  overlayUrl: z.string().min(1),
+  thumbnailUrl: z.string().min(1),
+});
 
 export const PhotoSlotSchema = z.object({
   index: z.number().int().min(0),
@@ -86,13 +65,14 @@ export const SignatureZoneSchema = z.object({
 
 export const PhotoboothTemplateSchema = z.object({
   id: z.string().min(3),
-  version: z.string().default('2.0.0'),
+  version: z.string().default('3.0.0'),
   name: z.string().min(2),
   category: TemplateCategorySchema,
+  collectionLabel: z.string().min(2),
   tags: z.array(z.string()),
   enabled: z.boolean().default(true),
   sortOrder: z.number().int().positive(),
-  motif: ArtworkMotifSchema,
+  assets: TemplateAssetsSchema,
   format: z.object({
     type: TemplateFormatTypeSchema,
     dpi: z.literal(PRINT_DPI).default(PRINT_DPI),
@@ -106,7 +86,7 @@ export const PhotoboothTemplateSchema = z.object({
     background: z.object({
       color: z.string(),
       secondaryColor: z.string().optional(),
-      textureOpacity: z.number().min(0).max(1).default(0.25),
+      textureOpacity: z.number().min(0).max(1).default(0),
     }),
     accentColor: z.string(),
     photoSlots: z.array(PhotoSlotSchema).min(1),
@@ -137,11 +117,16 @@ export function validateTemplateSafeZones(
   if (type === 'strip_2x6' && (!printDuplicateTo4R || widthPx !== 600 || heightPx !== 1800)) {
     issues.push(`${template.id}: strip_2x6 must be 600x1800 with printDuplicateTo4R=true`);
   }
-  if (type === 'postcard_4r_portrait' && (widthPx !== 1200 || heightPx !== 1800)) {
-    issues.push(`${template.id}: postcard_4r_portrait must be 1200x1800`);
+  if (type === 'duo_portrait' && (printDuplicateTo4R || widthPx !== 900 || heightPx !== 1800)) {
+    issues.push(`${template.id}: duo_portrait must be 900x1800 with printDuplicateTo4R=false`);
   }
-  if (type === 'postcard_4r_landscape' && (widthPx !== 1800 || heightPx !== 1200)) {
-    issues.push(`${template.id}: postcard_4r_landscape must be 1800x1200`);
+  if (
+    type === 'postcard_4r_portrait' &&
+    (printDuplicateTo4R || widthPx !== 1350 || heightPx !== 1800)
+  ) {
+    issues.push(
+      `${template.id}: postcard_4r_portrait must be 1350x1800 with printDuplicateTo4R=false`,
+    );
   }
 
   for (const slot of template.layers.photoSlots) {

@@ -32,7 +32,7 @@ export function ShutterTrigger({
       aria-label={ariaLabel}
       data-state={state}
       className={cn(
-        'relative flex h-[88px] w-[88px] cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4B47A] disabled:cursor-not-allowed disabled:opacity-45',
+        'relative flex h-[72px] w-[72px] cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4B47A] disabled:cursor-not-allowed disabled:opacity-45 sm:h-[88px] sm:w-[88px]',
         className,
       )}
     >
@@ -46,6 +46,7 @@ export function ShutterTrigger({
             progress={countdownProgress}
             trackClassName="stroke-transparent"
             indicatorClassName="stroke-[#D4B47A]"
+            className="h-full w-full"
           />
         </div>
       )}
@@ -65,11 +66,11 @@ export function ShutterTrigger({
         }
         whileTap={!isDisabled ? { scale: 0.86 } : undefined}
         className={cn(
-          'flex h-[70px] w-[70px] items-center justify-center rounded-full border border-[#D4B47A]/40 transition-colors',
+          'flex h-[56px] w-[56px] items-center justify-center rounded-full border border-[#D4B47A]/40 transition-colors sm:h-[70px] sm:w-[70px]',
           state === 'capturing' ? 'bg-[#E4CCA0]' : 'bg-[#FDFBF7]',
         )}
       >
-        <span className="h-[58px] w-[58px] rounded-full border border-[#141311]/10" />
+        <span className="h-[46px] w-[46px] rounded-full border border-[#141311]/10 sm:h-[58px] sm:w-[58px]" />
       </m.span>
     </button>
   );

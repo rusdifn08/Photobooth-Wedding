@@ -14,7 +14,7 @@ describe('sessionMachine (XState v5 deterministic kiosk flow)', () => {
     actor.send({ type: 'SELECT_MODE', mode: 'strip_2x6' });
     expect(actor.getSnapshot().value).toBe('TEMPLATE_SELECT');
 
-    actor.send({ type: 'CONFIRM_TEMPLATE', templateId: 'rr-ivory-gold-strip-01', totalSlots: 3 });
+    actor.send({ type: 'CONFIRM_TEMPLATE', templateId: 'rr-sage-mauve-strip-3', totalSlots: 3 });
     expect(actor.getSnapshot().value).toBe('CAMERA_PREPARE');
 
     actor.send({ type: 'BEGIN_CAPTURE' });
@@ -57,7 +57,7 @@ describe('sessionMachine (XState v5 deterministic kiosk flow)', () => {
     actor.start();
     actor.send({ type: 'START_SESSION', sessionId: 'sid-2', shortCode: 'RR-777B' });
     actor.send({ type: 'SELECT_MODE', mode: 'postcard_4r' });
-    actor.send({ type: 'CONFIRM_TEMPLATE', templateId: 'rr-vogue-cover-05', totalSlots: 1 });
+    actor.send({ type: 'CONFIRM_TEMPLATE', templateId: 'rr-sage-mauve-portrait-1', totalSlots: 1 });
     actor.send({ type: 'BEGIN_CAPTURE' });
     actor.send({ type: 'SLOT_CAPTURED' });
     expect(actor.getSnapshot().value).toBe('SLOT_REVIEW');
@@ -71,7 +71,7 @@ describe('sessionMachine (XState v5 deterministic kiosk flow)', () => {
     actor.start();
     actor.send({ type: 'START_SESSION', sessionId: 'sid-3', shortCode: 'RR-999C' });
     actor.send({ type: 'SELECT_MODE', mode: 'postcard_4r' });
-    actor.send({ type: 'CONFIRM_TEMPLATE', templateId: 'rr-polaroid-instant-10', totalSlots: 1 });
+    actor.send({ type: 'CONFIRM_TEMPLATE', templateId: 'rr-blush-sky-portrait-1', totalSlots: 1 });
     actor.send({ type: 'BEGIN_CAPTURE' });
     actor.send({ type: 'SLOT_CAPTURED' });
     actor.send({ type: 'ENTER_STUDIO' });

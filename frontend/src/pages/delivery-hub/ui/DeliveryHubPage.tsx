@@ -79,22 +79,27 @@ export function DeliveryHubPage({ onFinish }: DeliveryHubPageProps) {
 
         <div className="grid gap-5 lg:grid-cols-12 lg:items-start lg:gap-8">
           <section className="atelier-card flex flex-col items-center gap-4 rounded-[14px] p-4 sm:gap-5 sm:p-6 lg:col-span-6">
-            <div
-              className="optical-photo-frame w-full max-w-[340px]"
-              style={{
-                aspectRatio: `${template.format.widthPx} / ${template.format.heightPx}`,
-                maxHeight: template.format.type === 'postcard_4r_landscape' ? '260px' : '460px',
-              }}
-            >
-              {compositePreviewUrl ? (
-                <img
-                  src={compositePreviewUrl}
-                  alt="Final Rusdi & Risa studio keepsake"
-                  className="h-full w-full object-contain"
-                />
-              ) : (
-                <TemplateArtworkPreview template={template} coupleNames={coupleNames} />
-              )}
+            <div className="flex max-h-[300px] w-full items-center justify-center sm:max-h-[460px]">
+              <div
+                className="optical-photo-frame h-full max-h-[300px] w-auto max-w-[230px] sm:max-h-[460px] sm:max-w-[340px]"
+                style={{
+                  aspectRatio: `${template.format.widthPx} / ${template.format.heightPx}`,
+                }}
+              >
+                {compositePreviewUrl ? (
+                  <img
+                    src={compositePreviewUrl}
+                    alt="Final Rusdi & Risa studio keepsake"
+                    className="h-full w-full object-contain"
+                  />
+                ) : (
+                  <TemplateArtworkPreview
+                    template={template}
+                    coupleNames={coupleNames}
+                    className="h-full w-full"
+                  />
+                )}
+              </div>
             </div>
 
             <div className="flex w-full items-center justify-between rounded-[10px] border border-hairline bg-subtle px-4 py-3">

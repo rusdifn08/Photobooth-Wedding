@@ -2,7 +2,7 @@
   "common": {
     "coupleNames": "Rusdi & Risa",
     "eyebrow": "The Wedding Of",
-    "dateDisplay": "29 Desember 2026",
+    "dateDisplay": "18 Januari 2027",
     "hashtag": "#RusdiRisaForever",
     "venue": "Jakarta",
     "back": "Kembali",
@@ -30,13 +30,13 @@
     "subtitle": "Sentuh satu format untuk memulai sesi potret.",
     "strip": {
       "title": "Classic Strip 2×6",
-      "meta": "3–4 Pose • Cetak Kembar & QR",
-      "desc": "Format strip ikonik yang langsung dipotong dua untuk berbagi."
+      "meta": "3 Pose • Cetak Kembar & QR",
+      "desc": "Strip 3 pose ikonik dengan potongan kembar untuk disimpan & dibagikan."
     },
     "postcard": {
-      "title": "Signature 4R",
-      "meta": "1–4 Pose • Cetak Editorial & QR",
-      "desc": "Tata letak majalah, koran pernikahan, Polaroid, hingga kartu doa."
+      "title": "Signature Portrait",
+      "meta": "1–2 Pose • Potret & Duo",
+      "desc": "Bingkai potret 1 pose dan duo 2 pose bernuansa Sage & Mauve serta Blush & Sky."
     },
     "boomerang": {
       "title": "Boomerang GIF",
@@ -56,13 +56,12 @@
     "cta": "Gunakan Bingkai Ini",
     "viewDeck": "Kipas",
     "viewGrid": "Grid",
+    "allFormats": "Semua Format",
+    "modeOnly": "Sesuai Mode",
     "categories": {
       "all": "Semua",
-      "classic-luxury": "Luxury",
-      "editorial-print": "Editorial",
-      "heritage-botanical": "Heritage",
-      "analog-instant": "Analog",
-      "modern-fun": "Modern"
+      "sage-mauve": "Sage & Mauve",
+      "blush-sky": "Blush & Sky"
     }
   },
   "camera": {
