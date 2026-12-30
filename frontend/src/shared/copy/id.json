@@ -21,8 +21,20 @@
   "attract": {
     "headline": "Abadikan Momen Bersama Rusdi & Risa",
     "subtitle": "Stasiun potret editorial & kenangan cetak instan",
-    "cta": "Sentuh Layar untuk Mulai",
-    "hint": "Cetak foto studio 300 DPI & unduh langsung lewat QR"
+    "cta": "Mulai & Isi Nama",
+    "hint": "Cetak foto studio 300 DPI & unduh langsung lewat QR",
+    "qrCaption": "Scan QR utama untuk isi nama & mulai photo booth",
+    "viewGallery": "Lihat Galeri & Voice Note"
+  },
+  "guestName": {
+    "step": "Nama Tamu",
+    "heading": "Siapa Nama Anda?",
+    "subtitle": "Foto dan voice note ucapan Anda akan disimpan jadi satu kesatuan sesuai nama ini.",
+    "label": "Nama Lengkap / Panggilan",
+    "placeholder": "Contoh: Budi Santoso",
+    "hint": "Minimal 2 karakter • akan muncul bersama foto & voice note",
+    "error": "Mohon isi nama minimal 2 karakter.",
+    "cta": "Lanjut Pilih Template"
   },
   "mode": {
     "step": "Pilih Gaya",
@@ -58,6 +70,12 @@
     "viewGrid": "Grid",
     "allFormats": "Semua Format",
     "modeOnly": "Sesuai Mode",
+    "formats": {
+      "all": "Semua",
+      "strip_2x6": "Strip 2×6",
+      "duo_portrait": "Duo 2 Pose",
+      "postcard_4r_portrait": "Portrait 1 Pose"
+    },
     "categories": {
       "all": "Semua",
       "sage-mauve": "Sage & Mauve",
@@ -118,7 +136,30 @@
     "sendCta": "Kirim Tautan",
     "sentSuccess": "Tautan masuk antrean kirim.",
     "privacyToggle": "Tampilkan di layar utama resepsi Rusdi & Risa",
-    "autoResetHint": "Sesi berikutnya dalam {{sec}} detik"
+    "autoResetHint": "Sesi berikutnya dalam {{sec}} detik",
+    "downloadPhoto": "Download Gambar",
+    "openKeepsake": "Lihat Foto + Voice Note",
+    "voiceNote": {
+      "title": "Kirim Voice Note Ucapan",
+      "subtitle": "Rekam doa singkat untuk Rusdi & Risa. Tersimpan otomatis bersama foto Anda.",
+      "record": "Mulai Rekam Voice Note",
+      "stop": "Hentikan Rekaman",
+      "rerecord": "Rekam Ulang",
+      "upload": "Simpan & Kirim Foto + Voice Note",
+      "uploading": "Mengunggah ke Object Storage...",
+      "synced": "Foto & voice note tersimpan jadi satu!",
+      "offline": "Tersimpan di perangkat — belum terhubung ke server cloud.",
+      "micError": "Izin mikrofon ditolak atau tidak tersedia di perangkat ini."
+    }
+  },
+  "keepsake": {
+    "eyebrow": "Kenangan dari",
+    "voiceTitle": "Voice Note Ucapan",
+    "noVoice": "Belum ada voice note untuk foto ini.",
+    "download": "Download Gambar",
+    "backHome": "Kembali ke Photo Booth",
+    "notFound": "Foto & voice note tidak ditemukan.",
+    "loading": "Memuat foto & voice note..."
   },
   "thankYou": {
     "heading": "Terima Kasih Telah Merayakan Hari Bahagia Rusdi & Risa",

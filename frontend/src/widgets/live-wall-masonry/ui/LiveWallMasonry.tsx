@@ -1,4 +1,6 @@
+import { User } from '@phosphor-icons/react';
 import { AnimatePresence, m } from 'motion/react';
+import { VoiceNotePlayerPill } from '#features/voice-note/index.ts';
 import type { LiveWallBroadcastItem } from '#shared/contracts/index.ts';
 import { cn } from '#shared/lib/index.ts';
 
@@ -42,14 +44,14 @@ export function LiveWallMasonry({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, scale: 0.94 }}
             transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            className="atelier-card overflow-hidden rounded-[14px] p-3"
+            className="atelier-card flex flex-col gap-3 overflow-hidden rounded-[14px] p-3"
           >
             <div className="optical-photo-frame aspect-[4/5] bg-subtle">
               {item.previewUrl ? (
                 <img
                   src={item.previewUrl}
-                  alt={`Guest moment ${item.shortCode}`}
-                  className="h-full w-full object-cover"
+                  alt={`Guest moment ${item.guestName ?? item.shortCode}`}
+                  className="h-full w-full object-contain"
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center bg-subtle">
@@ -57,16 +59,27 @@ export function LiveWallMasonry({
                 </div>
               )}
             </div>
-            <div className="mt-3 flex items-center justify-between px-1">
-              <span className="truncate font-sans text-xs font-semibold text-ink">
-                {item.templateName}
+
+            <div className="flex items-center justify-between gap-2 px-1">
+              <span className="inline-flex min-w-0 items-center gap-1.5 font-sans text-xs font-semibold text-ink">
+                <User size={14} weight="regular" className="shrink-0 text-brass" />
+                <span className="truncate">{item.guestName || item.templateName}</span>
               </span>
-              <span className="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+              <span className="shrink-0 font-mono text-[10px] tracking-wider text-ink-muted uppercase">
                 {item.shortCode}
               </span>
             </div>
+
+            {item.voiceNoteUrl && (
+              <VoiceNotePlayerPill
+                src={item.voiceNoteUrl}
+                guestName={item.guestName}
+                label="Voice Note"
+              />
+            )}
+
             {item.wishText && (
-              <p className="mt-1.5 line-clamp-2 px-1 font-display text-base italic text-ink-secondary">
+              <p className="line-clamp-2 px-1 font-display text-base italic text-ink-secondary">
                 “{item.wishText}”
               </p>
             )}
@@ -110,8 +123,8 @@ export function LiveWallSpotlightCard({ item, label }: LiveWallSpotlightCardProp
           {item.previewUrl ? (
             <img
               src={item.previewUrl}
-              alt={`Featured moment ${item.shortCode}`}
-              className="h-full w-full object-cover"
+              alt={`Featured moment ${item.guestName ?? item.shortCode}`}
+              className="h-full w-full object-contain"
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-subtle">
@@ -121,13 +134,24 @@ export function LiveWallSpotlightCard({ item, label }: LiveWallSpotlightCardProp
         </div>
 
         <div className="text-center">
-          <p className="font-display text-2xl italic text-ink">
-            {item.wishText ? `“${item.wishText}”` : item.templateName}
+          <p className="font-display text-2xl font-medium text-ink">
+            {item.guestName || item.templateName}
           </p>
+          {item.wishText && (
+            <p className="mt-1 font-display text-lg italic text-ink-secondary">“{item.wishText}”</p>
+          )}
           <p className="mt-1 font-mono text-[11px] tracking-[0.16em] text-ink-muted uppercase">
             Rusdi &amp; Risa • {item.shortCode}
           </p>
         </div>
+
+        {item.voiceNoteUrl && (
+          <VoiceNotePlayerPill
+            src={item.voiceNoteUrl}
+            guestName={item.guestName}
+            label="Voice Note Ucapan"
+          />
+        )}
       </m.div>
     </AnimatePresence>
   );

@@ -1,7 +1,6 @@
 import { useMachine } from '@xstate/react';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getTemplatesByMode } from '#entities/photobooth-template/index.ts';
 import { useWeddingEventStore } from '#entities/wedding-event/index.ts';
 import { usePrintBridgeStore } from '#features/print-dispatcher/index.ts';
 import {
@@ -12,7 +11,7 @@ import {
 import { AttractPage } from '#pages/attract/index.ts';
 import { CaptureBoothPage } from '#pages/capture-booth/index.ts';
 import { DeliveryHubPage } from '#pages/delivery-hub/index.ts';
-import { ModeSelectPage } from '#pages/mode-select/index.ts';
+import { GuestNamePage } from '#pages/guest-name/index.ts';
 import { RenderingOverlayPage } from '#pages/rendering/index.ts';
 import { SlotReviewPage } from '#pages/slot-review/index.ts';
 import { TemplateGalleryPage } from '#pages/template-gallery/index.ts';
@@ -27,15 +26,22 @@ const LazyCreativeStudioPage = lazy(() =>
 
 export interface KioskOrchestratorProps {
   onOpenAdmin?: () => void;
+  onOpenGallery?: () => void;
+  onOpenKeepsake?: (shortCode: string) => void;
 }
 
-export function KioskOrchestrator({ onOpenAdmin }: KioskOrchestratorProps) {
+export function KioskOrchestrator({
+  onOpenAdmin,
+  onOpenGallery,
+  onOpenKeepsake,
+}: KioskOrchestratorProps) {
   const { t } = useTranslation();
   const [snapshot, send] = useMachine(sessionMachine);
   const config = useWeddingEventStore((s) => s.config);
   const verifyPin = useWeddingEventStore((s) => s.verifyPin);
   const editor = useSessionEditorStore();
   const activePrintJob = usePrintBridgeStore((s) => s.activeJob);
+  const qrHandledRef = useRef(false);
 
   const [pinModalOpen, setPinModalOpen] = useState(false);
   const [pinAttempts, setPinAttempts] = useState(0);
@@ -50,6 +56,28 @@ export function KioskOrchestrator({ onOpenAdmin }: KioskOrchestratorProps) {
     return () => window.clearInterval(id);
   }, [lockedSeconds]);
 
+  const handleStartSession = () => {
+    const sid = generateSessionId();
+    const code = generateShortCode(config.shortCodePrefix, 4);
+    editor.initSession(sid, code);
+    send({ type: 'START_SESSION', sessionId: sid, shortCode: code });
+  };
+
+  // Auto-advance straight into Guest Name entry when guest lands via Main QR scan (`/?entry=qr`).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: run once on initial QR landing
+  useEffect(() => {
+    if (qrHandledRef.current || typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('entry') === 'qr') {
+      qrHandledRef.current = true;
+      params.delete('entry');
+      const nextQuery = params.toString();
+      const nextUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}${window.location.hash}`;
+      window.history.replaceState({}, '', nextUrl);
+      handleStartSession();
+    }
+  }, []);
+
   const currentState = String(snapshot.value);
   const isPrinting =
     activePrintJob?.status === 'SPOOLING' ||
@@ -59,14 +87,13 @@ export function KioskOrchestrator({ onOpenAdmin }: KioskOrchestratorProps) {
   const idleEnabled =
     currentState !== 'ATTRACT_IDLE' &&
     currentState !== 'RENDERING_300DPI' &&
-    currentState !== 'THANK_YOU_CLEANUP';
+    currentState !== 'THANK_YOU_CLEANUP' &&
+    currentState !== 'DELIVERY_HUB';
 
   const idleTimeoutMs =
-    currentState === 'MODE_SELECT' || currentState === 'TEMPLATE_SELECT'
+    currentState === 'GUEST_NAME_INPUT' || currentState === 'TEMPLATE_SELECT'
       ? IDLE_TIMEOUTS_MS.selectPhase
-      : currentState === 'DELIVERY_HUB'
-        ? IDLE_TIMEOUTS_MS.deliveryPhase
-        : IDLE_TIMEOUTS_MS.studioPhase;
+      : IDLE_TIMEOUTS_MS.studioPhase;
 
   const idle = useIdleReset({
     enabled: idleEnabled,
@@ -75,13 +102,6 @@ export function KioskOrchestrator({ onOpenAdmin }: KioskOrchestratorProps) {
     warningMs: IDLE_TIMEOUTS_MS.studioWarning,
     onTimeout: () => send({ type: 'IDLE_TIMEOUT' }),
   });
-
-  const handleStartSession = () => {
-    const sid = generateSessionId();
-    const code = generateShortCode(config.shortCodePrefix, 4);
-    editor.initSession(sid, code);
-    send({ type: 'START_SESSION', sessionId: sid, shortCode: code });
-  };
 
   const handlePinSubmit = (pin: string) => {
     if (verifyPin(pin)) {
@@ -110,37 +130,40 @@ export function KioskOrchestrator({ onOpenAdmin }: KioskOrchestratorProps) {
   return (
     <>
       {currentState === 'ATTRACT_IDLE' && (
-        <AttractPage onStart={handleStartSession} onSecretAdminTap={openSecretPin} />
+        <AttractPage
+          onStart={handleStartSession}
+          onOpenGallery={onOpenGallery}
+          onSecretAdminTap={openSecretPin}
+        />
       )}
 
-      {currentState === 'MODE_SELECT' && (
-        <ModeSelectPage
+      {currentState === 'GUEST_NAME_INPUT' && (
+        <GuestNamePage
+          initialName={editor.guestName}
+          onSubmitName={(guestName) => {
+            editor.setGuestName(guestName);
+            send({ type: 'SUBMIT_GUEST_NAME', guestName });
+          }}
           onBack={() => send({ type: 'BACK' })}
           onSecretAdminTap={openSecretPin}
-          onSelectMode={(mode) => {
-            editor.setMode(mode);
-            const firstMatch = getTemplatesByMode(mode).find(
-              (tpl) => !config.disabledTemplateIds.includes(tpl.id),
-            );
-            if (firstMatch) {
-              editor.setTemplateId(firstMatch.id, firstMatch.defaults.filterId);
-            }
-            send({ type: 'SELECT_MODE', mode });
-          }}
         />
       )}
 
       {currentState === 'TEMPLATE_SELECT' && (
         <TemplateGalleryPage
           mode={snapshot.context.mode}
+          guestName={editor.guestName}
           selectedTemplateId={editor.templateId}
           onSelectTemplate={(id) => editor.setTemplateId(id)}
           onConfirm={(tpl) => {
+            const derivedMode = tpl.format.type === 'strip_2x6' ? 'strip_2x6' : 'postcard_4r';
+            editor.setMode(derivedMode);
             editor.setTemplateId(tpl.id, tpl.defaults.filterId);
             send({
               type: 'CONFIRM_TEMPLATE',
               templateId: tpl.id,
               totalSlots: tpl.layers.photoSlots.length,
+              mode: derivedMode,
             });
           }}
           onBack={() => send({ type: 'BACK' })}
@@ -200,7 +223,10 @@ export function KioskOrchestrator({ onOpenAdmin }: KioskOrchestratorProps) {
       )}
 
       {currentState === 'DELIVERY_HUB' && (
-        <DeliveryHubPage onFinish={() => send({ type: 'FINISH_SESSION' })} />
+        <DeliveryHubPage
+          onOpenKeepsake={onOpenKeepsake}
+          onFinish={() => send({ type: 'FINISH_SESSION' })}
+        />
       )}
 
       {currentState === 'THANK_YOU_CLEANUP' && (

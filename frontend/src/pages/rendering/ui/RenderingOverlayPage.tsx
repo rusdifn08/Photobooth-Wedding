@@ -69,6 +69,8 @@ export function RenderingOverlayPage({ onComplete, onFailed }: RenderingOverlayP
           mode: editor.mode,
           templateId: editor.templateId,
           filterId: editor.filterId,
+          guestName: editor.guestName || undefined,
+          hasVoiceNote: Boolean(editor.voiceNoteBlob),
           allowLiveWall: editor.allowLiveWall,
           guestWishText: editor.wishText || undefined,
           printCopiesRequested: editor.printCopies,

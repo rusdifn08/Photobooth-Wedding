@@ -1,4 +1,4 @@
-import { ArrowRight } from '@phosphor-icons/react';
+import { ArrowRight, User } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { getTemplateById, type PhotoboothTemplate } from '#entities/photobooth-template/index.ts';
 import { useWeddingEventStore } from '#entities/wedding-event/index.ts';
@@ -10,6 +10,7 @@ import { KioskSessionHeader } from '#widgets/kiosk-header/index.ts';
 
 export interface TemplateGalleryPageProps {
   mode: CaptureMode;
+  guestName?: string;
   selectedTemplateId: string;
   onSelectTemplate: (templateId: string) => void;
   onConfirm: (template: PhotoboothTemplate) => void;
@@ -25,6 +26,7 @@ function getFormatShortLabel(type: PhotoboothTemplate['format']['type']): string
 
 export function TemplateGalleryPage({
   mode,
+  guestName,
   selectedTemplateId,
   onSelectTemplate,
   onConfirm,
@@ -72,16 +74,23 @@ export function TemplateGalleryPage({
       }
     >
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-3 sm:gap-5">
-        <div className="flex flex-col gap-0.5 sm:gap-1">
+        <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
           <EditorialHeading
             scale="section"
             title={t('template.heading')}
             subtitle={t('template.subtitle')}
             className="[&>p]:mt-1 [&>p]:text-xs sm:[&>p]:text-sm"
           />
+          {guestName && (
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-brass/35 bg-brass/10 px-3 py-1 font-sans text-xs font-semibold text-ink">
+              <User size={14} weight="regular" className="text-brass" />
+              <span>Halo, {guestName}</span>
+            </span>
+          )}
         </div>
         <FannedTemplateGallery
           mode={mode}
+          showAllByDefault
           selectedTemplateId={selectedTemplateId}
           disabledTemplateIds={config.disabledTemplateIds}
           coupleNames={config.coupleNames}

@@ -19,9 +19,12 @@ export interface StudioStickerNode {
   rotation: number;
 }
 
+export type CloudSyncStatus = 'idle' | 'uploading' | 'synced' | 'error';
+
 export interface SessionEditorState {
   sessionId: string | null;
   shortCode: string | null;
+  guestName: string;
   mode: CaptureMode;
   templateId: string;
   filterId: string;
@@ -35,10 +38,19 @@ export interface SessionEditorState {
   compositePrintBlob: Blob | null;
   compositeSocialBlob: Blob | null;
   compositePreviewUrl: string | null;
+  voiceNoteBlob: Blob | null;
+  voiceNoteUrl: string | null;
+  voiceNoteMimeType: string | null;
+  voiceNoteDurationMs: number;
+  cloudSyncStatus: CloudSyncStatus;
+  cloudShareUrl: string | null;
+  cloudVoiceNoteUrl: string | null;
+  cloudSyncError: string | null;
   boomerangBlob: Blob | null;
   videoBlob: Blob | null;
 
   initSession: (sessionId: string, shortCode: string) => void;
+  setGuestName: (guestName: string) => void;
   setMode: (mode: CaptureMode) => void;
   setTemplateId: (templateId: string, defaultFilterId?: string) => void;
   setFilterId: (filterId: string) => void;
@@ -59,6 +71,13 @@ export interface SessionEditorState {
     socialBlob: Blob;
     previewUrl: string;
   }) => void;
+  setVoiceNote: (payload: { blob: Blob; mimeType: string; durationMs: number } | null) => void;
+  setCloudSyncState: (payload: {
+    status: CloudSyncStatus;
+    shareUrl?: string | null;
+    voiceNoteUrl?: string | null;
+    error?: string | null;
+  }) => void;
   setBoomerangBlob: (blob: Blob | null) => void;
   setVideoBlob: (blob: Blob | null) => void;
   resetSession: () => void;
@@ -67,6 +86,7 @@ export interface SessionEditorState {
 const EMPTY_STATE = {
   sessionId: null as string | null,
   shortCode: null as string | null,
+  guestName: '',
   mode: 'strip_2x6' as CaptureMode,
   templateId: DEFAULT_TEMPLATE_ID,
   filterId: 'natural-true',
@@ -80,6 +100,14 @@ const EMPTY_STATE = {
   compositePrintBlob: null as Blob | null,
   compositeSocialBlob: null as Blob | null,
   compositePreviewUrl: null as string | null,
+  voiceNoteBlob: null as Blob | null,
+  voiceNoteUrl: null as string | null,
+  voiceNoteMimeType: null as string | null,
+  voiceNoteDurationMs: 0,
+  cloudSyncStatus: 'idle' as CloudSyncStatus,
+  cloudShareUrl: null as string | null,
+  cloudVoiceNoteUrl: null as string | null,
+  cloudSyncError: null as string | null,
   boomerangBlob: null as Blob | null,
   videoBlob: null as Blob | null,
 };
@@ -95,6 +123,7 @@ export const useSessionEditorStore = create<SessionEditorState>()((set, get) => 
     set({ ...EMPTY_STATE, sessionId, shortCode });
   },
 
+  setGuestName: (guestName) => set({ guestName }),
   setMode: (mode) => set({ mode }),
 
   setTemplateId: (templateId, defaultFilterId) =>
@@ -162,6 +191,38 @@ export const useSessionEditorStore = create<SessionEditorState>()((set, get) => 
       compositePreviewUrl: previewUrl,
     });
   },
+
+  setVoiceNote: (payload) => {
+    const prevUrl = get().voiceNoteUrl;
+    if (prevUrl) {
+      blobManager.revokeUrl(prevUrl);
+    }
+    if (!payload) {
+      set({
+        voiceNoteBlob: null,
+        voiceNoteUrl: null,
+        voiceNoteMimeType: null,
+        voiceNoteDurationMs: 0,
+      });
+      return;
+    }
+    const sessionId = get().sessionId ?? 'ephemeral';
+    const voiceNoteUrl = blobManager.create(payload.blob, sessionId);
+    set({
+      voiceNoteBlob: payload.blob,
+      voiceNoteUrl,
+      voiceNoteMimeType: payload.mimeType,
+      voiceNoteDurationMs: payload.durationMs,
+    });
+  },
+
+  setCloudSyncState: ({ status, shareUrl, voiceNoteUrl, error }) =>
+    set((state) => ({
+      cloudSyncStatus: status,
+      cloudShareUrl: shareUrl !== undefined ? shareUrl : state.cloudShareUrl,
+      cloudVoiceNoteUrl: voiceNoteUrl !== undefined ? voiceNoteUrl : state.cloudVoiceNoteUrl,
+      cloudSyncError: error !== undefined ? error : state.cloudSyncError,
+    })),
 
   setBoomerangBlob: (boomerangBlob) => set({ boomerangBlob }),
   setVideoBlob: (videoBlob) => set({ videoBlob }),

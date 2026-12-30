@@ -9,6 +9,8 @@ export interface PhotoSessionRecord {
   mode: CaptureMode;
   templateId: string;
   filterId: string;
+  guestName?: string;
+  hasVoiceNote?: boolean;
   allowLiveWall: boolean;
   guestWishText?: string;
   printCopiesRequested: number;
@@ -25,6 +27,7 @@ export type PhotoAssetKind =
   | 'COMPOSITE_SOCIAL_WEBP'
   | 'BOOMERANG_GIF'
   | 'VIDEO_WEBM'
+  | 'VOICE_NOTE_AUDIO'
   | 'SIGNATURE_SVG';
 
 export interface PhotoAssetBlobRecord {

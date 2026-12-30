@@ -7,12 +7,26 @@ import { getTemplateById } from '#entities/photobooth-template/index.ts';
 import { useWeddingEventStore } from '#entities/wedding-event/index.ts';
 import { subscribeLiveWallBroadcast } from '#features/offline-sync-queue/index.ts';
 import { useTasteFxStore } from '#features/taste-fx-overlays/index.ts';
+import { DEFAULT_EVENT_SLUG } from '#features/voice-note/index.ts';
+import { appEnv } from '#shared/config/index.ts';
 import type { LiveWallBroadcastItem } from '#shared/contracts/index.ts';
 import { blobManager } from '#shared/lib/index.ts';
 import { LiveWallShell, MonogramCrest } from '#shared/ui/index.ts';
 import { LiveWallMasonry, LiveWallSpotlightCard } from '#widgets/live-wall-masonry/index.ts';
 
 const WALL_BLOB_SCOPE = 'live-wall-display';
+
+interface RemoteSnapshotResponse {
+  items: Array<{
+    sessionId: string;
+    shortCode: string;
+    guestName?: string | null;
+    thumbUrl: string;
+    voiceNoteUrl?: string | null;
+    guestWishText?: string | null;
+    capturedAt: string;
+  }>;
+}
 
 export function LiveWallPage() {
   const { t } = useTranslation();
@@ -27,35 +41,75 @@ export function LiveWallPage() {
     let active = true;
 
     const loadInitial = async () => {
+      const merged = new Map<string, LiveWallBroadcastItem>();
+
+      // 1. Load local Dexie sessions (photo + guest name + voice note)
       try {
         const sessions = await listLiveWallSessions(18);
-        const mapped: LiveWallBroadcastItem[] = [];
         for (const s of sessions) {
-          const asset = await getSessionAssetByKind(s.id, 'COMPOSITE_SOCIAL_WEBP');
+          const [asset, voiceAsset] = await Promise.all([
+            getSessionAssetByKind(s.id, 'COMPOSITE_SOCIAL_WEBP'),
+            getSessionAssetByKind(s.id, 'VOICE_NOTE_AUDIO'),
+          ]);
           const previewUrl = asset ? blobManager.create(asset.blob, WALL_BLOB_SCOPE) : '';
-          mapped.push({
+          const voiceNoteUrl = voiceAsset
+            ? blobManager.create(voiceAsset.blob, WALL_BLOB_SCOPE)
+            : undefined;
+          merged.set(s.shortCode, {
             sessionId: s.id,
             shortCode: s.shortCode,
+            guestName: s.guestName,
+            voiceNoteUrl,
             mode: s.mode,
             templateName: getTemplateById(s.templateId).name,
             previewUrl,
             wishText: s.guestWishText,
             createdAt: s.createdAt,
-            featured: mapped.length === 0,
+            featured: merged.size === 0,
           });
         }
-        if (active) setItems(mapped);
       } catch {
         // IndexedDB may be unavailable in restricted preview/test environments.
       }
+
+      // 2. Merge live cloud snapshot from NeonDB + Neon Object Storage
+      try {
+        const baseUrl = appEnv.VITE_CLOUD_API_URL.replace(/\/+$/, '');
+        const res = await fetch(`${baseUrl}/v1/events/${DEFAULT_EVENT_SLUG}/live-wall/snapshot`);
+        if (res.ok) {
+          const data = (await res.json()) as RemoteSnapshotResponse;
+          for (const remote of data.items) {
+            merged.set(remote.shortCode, {
+              sessionId: remote.sessionId,
+              shortCode: remote.shortCode,
+              guestName: remote.guestName ?? undefined,
+              voiceNoteUrl: remote.voiceNoteUrl ?? undefined,
+              mode: 'strip_2x6',
+              templateName: remote.guestName ? `Kenangan ${remote.guestName}` : 'Studio Keepsake',
+              previewUrl: remote.thumbUrl,
+              wishText: remote.guestWishText ?? undefined,
+              createdAt: Date.parse(remote.capturedAt) || Date.now(),
+              featured: false,
+            });
+          }
+        }
+      } catch {
+        // Backend offline — local Dexie items still render cleanly
+      }
+
+      const sorted = Array.from(merged.values())
+        .sort((a, b) => b.createdAt - a.createdAt)
+        .slice(0, 24);
+      if (sorted[0]) sorted[0].featured = true;
+      if (active) setItems(sorted);
     };
 
     void loadInitial();
 
     const unsubscribe = subscribeLiveWallBroadcast((incoming) => {
       setItems((prev) => {
-        if (prev.some((p) => p.sessionId === incoming.sessionId)) return prev;
-        return [incoming, ...prev].slice(0, 24);
+        const rest = prev.filter((p) => p.shortCode !== incoming.shortCode);
+        return [incoming, ...rest].slice(0, 24);
       });
       setSpotlightIdx(0);
     });

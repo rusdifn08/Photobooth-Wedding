@@ -5,6 +5,7 @@ import type { CaptureMode } from '#shared/contracts/index.ts';
 export interface SessionContext {
   sessionId: string | null;
   shortCode: string | null;
+  guestName: string;
   mode: CaptureMode;
   templateId: string;
   totalSlots: number;
@@ -15,8 +16,9 @@ export interface SessionContext {
 
 export type SessionEvent =
   | { type: 'START_SESSION'; sessionId: string; shortCode: string }
+  | { type: 'SUBMIT_GUEST_NAME'; guestName: string }
   | { type: 'SELECT_MODE'; mode: CaptureMode }
-  | { type: 'CONFIRM_TEMPLATE'; templateId: string; totalSlots: number }
+  | { type: 'CONFIRM_TEMPLATE'; templateId: string; totalSlots: number; mode?: CaptureMode }
   | { type: 'BEGIN_CAPTURE' }
   | { type: 'SLOT_CAPTURED' }
   | { type: 'ALL_SLOTS_CAPTURED' }
@@ -35,6 +37,7 @@ export type SessionEvent =
 const INITIAL_CONTEXT: SessionContext = {
   sessionId: null,
   shortCode: null,
+  guestName: '',
   mode: 'strip_2x6',
   templateId: DEFAULT_TEMPLATE_ID,
   totalSlots: 3,
@@ -63,10 +66,17 @@ export const sessionMachine = setup({
         shortCode: event.shortCode,
       };
     }),
+    setGuestName: assign(({ event }) =>
+      event.type === 'SUBMIT_GUEST_NAME' ? { guestName: event.guestName.trim() } : {},
+    ),
     setMode: assign(({ event }) => (event.type === 'SELECT_MODE' ? { mode: event.mode } : {})),
-    setTemplate: assign(({ event }) =>
+    setTemplate: assign(({ event, context }) =>
       event.type === 'CONFIRM_TEMPLATE'
-        ? { templateId: event.templateId, totalSlots: Math.max(1, event.totalSlots) }
+        ? {
+            templateId: event.templateId,
+            totalSlots: Math.max(1, event.totalSlots),
+            mode: event.mode ?? context.mode,
+          }
         : {},
     ),
     incrementCapturedSlot: assign(({ context }) => ({
@@ -90,9 +100,19 @@ export const sessionMachine = setup({
       entry: 'resetContext',
       on: {
         START_SESSION: {
-          target: 'MODE_SELECT',
+          target: 'GUEST_NAME_INPUT',
           actions: 'startNewSession',
         },
+      },
+    },
+    GUEST_NAME_INPUT: {
+      on: {
+        SUBMIT_GUEST_NAME: {
+          target: 'TEMPLATE_SELECT',
+          actions: 'setGuestName',
+        },
+        BACK: 'ATTRACT_IDLE',
+        IDLE_TIMEOUT: 'ATTRACT_IDLE',
       },
     },
     MODE_SELECT: {
@@ -108,7 +128,7 @@ export const sessionMachine = setup({
             actions: 'setMode',
           },
         ],
-        BACK: 'ATTRACT_IDLE',
+        BACK: 'GUEST_NAME_INPUT',
         IDLE_TIMEOUT: 'ATTRACT_IDLE',
       },
     },
@@ -118,7 +138,7 @@ export const sessionMachine = setup({
           target: 'CAMERA_PREPARE',
           actions: 'setTemplate',
         },
-        BACK: 'MODE_SELECT',
+        BACK: 'GUEST_NAME_INPUT',
         IDLE_TIMEOUT: 'ATTRACT_IDLE',
       },
     },
@@ -129,7 +149,7 @@ export const sessionMachine = setup({
           actions: assign(() => ({ capturedSlotCount: 0, errorMessage: null })),
         },
         BACK: [
-          { guard: 'isDirectDigitalMode', target: 'MODE_SELECT' },
+          { guard: 'isDirectDigitalMode', target: 'GUEST_NAME_INPUT' },
           { target: 'TEMPLATE_SELECT' },
         ],
         IDLE_TIMEOUT: 'ATTRACT_IDLE',

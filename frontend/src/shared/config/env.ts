@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 const EnvSchema = z.object({
   VITE_BRIDGE_WS_URL: z.string().url().default('ws://127.0.0.1:4820/bridge'),
-  VITE_CLOUD_API_URL: z.string().url().default('https://api.rusdirisa.local'),
+  VITE_CLOUD_API_URL: z.string().url().default('http://127.0.0.1:8080'),
   VITE_DEFAULT_THEME: z.enum(['ivory-atelier', 'ballroom-nocturne']).default('ivory-atelier'),
   VITE_DEMO_MODE: z
     .string()

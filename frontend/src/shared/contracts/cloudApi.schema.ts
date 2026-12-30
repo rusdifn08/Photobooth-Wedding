@@ -14,6 +14,8 @@ export const CloudSyncSessionPayloadSchema = z.object({
   mode: CaptureModeSchema,
   templateId: z.string().min(1),
   filterId: z.string().min(1),
+  guestName: z.string().max(120).optional(),
+  voiceNoteUrl: z.string().optional(),
   allowLiveWall: z.boolean(),
   guestWishText: z.string().max(240).optional(),
   metadata: z.record(z.string(), z.unknown()).optional(),
@@ -28,6 +30,8 @@ export const MicroGalleryResponseSchema = z.object({
 export const LiveWallBroadcastItemSchema = z.object({
   sessionId: z.string(),
   shortCode: z.string(),
+  guestName: z.string().optional(),
+  voiceNoteUrl: z.string().optional(),
   mode: CaptureModeSchema,
   templateName: z.string(),
   previewUrl: z.string(),

@@ -21,8 +21,20 @@
   "attract": {
     "headline": "Frame a Memory for Rusdi & Risa",
     "subtitle": "Editorial portrait station & instant studio prints",
-    "cta": "Tap Anywhere to Begin",
-    "hint": "300 DPI studio prints & instant QR download"
+    "cta": "Start & Enter Name",
+    "hint": "300 DPI studio prints & instant QR download",
+    "qrCaption": "Scan the main QR to enter your name & begin",
+    "viewGallery": "View Gallery & Voice Notes"
+  },
+  "guestName": {
+    "step": "Guest Name",
+    "heading": "What Is Your Name?",
+    "subtitle": "Your framed photo and voice note will be saved together under this name.",
+    "label": "Full Name / Nickname",
+    "placeholder": "Example: Budi Santoso",
+    "hint": "Minimum 2 characters • paired with your photo & voice note",
+    "error": "Please enter at least 2 characters.",
+    "cta": "Continue to Templates"
   },
   "mode": {
     "step": "Format",
@@ -58,6 +70,12 @@
     "viewGrid": "Grid",
     "allFormats": "All Formats",
     "modeOnly": "Mode Only",
+    "formats": {
+      "all": "All",
+      "strip_2x6": "Strip 2×6",
+      "duo_portrait": "Duo 2 Pose",
+      "postcard_4r_portrait": "Portrait 1 Pose"
+    },
     "categories": {
       "all": "All",
       "sage-mauve": "Sage & Mauve",
@@ -118,7 +136,30 @@
     "sendCta": "Send Link",
     "sentSuccess": "Link queued for delivery.",
     "privacyToggle": "Display on Rusdi & Risa's reception screen",
-    "autoResetHint": "Next session in {{sec}} seconds"
+    "autoResetHint": "Next session in {{sec}} seconds",
+    "downloadPhoto": "Download Photo",
+    "openKeepsake": "View Photo + Voice Note",
+    "voiceNote": {
+      "title": "Send a Voice Note",
+      "subtitle": "Record a short wish for Rusdi & Risa. Saved together with your photo.",
+      "record": "Start Recording Voice Note",
+      "stop": "Stop Recording",
+      "rerecord": "Re-record",
+      "upload": "Save & Send Photo + Voice Note",
+      "uploading": "Uploading to Object Storage...",
+      "synced": "Photo & voice note saved together!",
+      "offline": "Saved locally — cloud server unreachable.",
+      "micError": "Microphone permission denied or unavailable."
+    }
+  },
+  "keepsake": {
+    "eyebrow": "Memory from",
+    "voiceTitle": "Voice Note Wish",
+    "noVoice": "No voice note attached to this photo yet.",
+    "download": "Download Photo",
+    "backHome": "Back to Photo Booth",
+    "notFound": "Photo & voice note not found.",
+    "loading": "Loading photo & voice note..."
   },
   "thankYou": {
     "heading": "Thank You for Celebrating Rusdi & Risa",

@@ -9,6 +9,7 @@ import {
   TEMPLATE_REGISTRY,
   TemplateArtworkPreview,
   type TemplateCategory,
+  type TemplateFormatType,
 } from '#entities/photobooth-template/index.ts';
 import type { CaptureMode } from '#shared/contracts/index.ts';
 import { cn, soundEngine } from '#shared/lib/index.ts';
@@ -20,11 +21,19 @@ import {
 
 export interface FannedTemplateGalleryProps {
   mode: CaptureMode;
+  showAllByDefault?: boolean;
   selectedTemplateId: string;
   disabledTemplateIds: string[];
   coupleNames: string;
   onSelectTemplate: (templateId: string) => void;
 }
+
+const FORMAT_TABS: Array<'all' | TemplateFormatType> = [
+  'all',
+  'strip_2x6',
+  'duo_portrait',
+  'postcard_4r_portrait',
+];
 
 function getFormatShortLabel(type: PhotoboothTemplate['format']['type']): string {
   if (type === 'strip_2x6') return '2×6 Strip';
@@ -32,12 +41,9 @@ function getFormatShortLabel(type: PhotoboothTemplate['format']['type']): string
   return 'Portrait 3:4';
 }
 
-function getShortCardTitle(template: PhotoboothTemplate): string {
-  return `${template.collectionLabel}`;
-}
-
 export function FannedTemplateGallery({
   mode,
+  showAllByDefault = true,
   selectedTemplateId,
   disabledTemplateIds,
   coupleNames,
@@ -45,15 +51,17 @@ export function FannedTemplateGallery({
 }: FannedTemplateGalleryProps) {
   const { t } = useTranslation();
   const [category, setCategory] = useState<'all' | TemplateCategory>('all');
-  const [showAllFormats, setShowAllFormats] = useState(false);
+  const [formatFilter, setFormatFilter] = useState<'all' | TemplateFormatType>('all');
   const [viewMode, setViewMode] = useState<TemplateGalleryViewMode>('grid');
 
   const templates = useMemo(() => {
-    const base = showAllFormats ? [...TEMPLATE_REGISTRY] : getTemplatesByMode(mode);
+    const base = showAllByDefault ? [...TEMPLATE_REGISTRY] : getTemplatesByMode(mode);
     const enabled = base.filter((tpl) => tpl.enabled && !disabledTemplateIds.includes(tpl.id));
-    if (category === 'all') return enabled;
-    return enabled.filter((tpl) => tpl.category === category);
-  }, [mode, showAllFormats, category, disabledTemplateIds]);
+    const byFormat =
+      formatFilter === 'all' ? enabled : enabled.filter((tpl) => tpl.format.type === formatFilter);
+    if (category === 'all') return byFormat;
+    return byFormat.filter((tpl) => tpl.category === category);
+  }, [mode, showAllByDefault, formatFilter, category, disabledTemplateIds]);
 
   const activeTemplate = getTemplateById(
     templates.some((tpl) => tpl.id === selectedTemplateId)
@@ -96,6 +104,32 @@ export function FannedTemplateGallery({
       {/* Template Picker (horizontal thumb rail on mobile, 2-3 col grid / deck on desktop) */}
       <section className="flex min-w-0 flex-col gap-3 sm:gap-4 lg:col-span-7">
         <div className="flex flex-col gap-2">
+          {/* Format tabs: Semua, Strip 2×6, Duo 2 Pose, Portrait 1 Pose */}
+          <div className="scrollbar-none flex gap-1.5 overflow-x-auto pb-0.5 sm:gap-2">
+            {FORMAT_TABS.map((fmt) => {
+              const active = formatFilter === fmt;
+              return (
+                <button
+                  key={fmt}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    soundEngine.playTap();
+                    setFormatFilter(fmt);
+                  }}
+                  className={cn(
+                    'inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded-full border px-3.5 font-sans text-xs font-semibold transition-colors active:scale-[0.97]',
+                    active
+                      ? 'border-ink bg-ink text-elevated'
+                      : 'border-hairline bg-elevated text-ink-secondary hover:border-hairline-strong hover:text-ink',
+                  )}
+                >
+                  {t(`template.formats.${fmt}`)}
+                </button>
+              );
+            })}
+          </div>
+
           <TemplateCategoryBar
             categories={TEMPLATE_CATEGORIES.map((c) => ({ id: c.id, label: t(c.labelKey) }))}
             activeCategory={category}
@@ -112,29 +146,9 @@ export function FannedTemplateGallery({
             gridLabel={t('template.viewGrid')}
           />
 
-          <div className="flex items-center justify-between gap-2">
-            <p className="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase">
-              {templates.length} Bingkai Tersedia
-            </p>
-            <button
-              type="button"
-              aria-pressed={showAllFormats}
-              onClick={() => {
-                soundEngine.playTap();
-                setShowAllFormats((prev) => !prev);
-              }}
-              className={cn(
-                'inline-flex min-h-8 cursor-pointer items-center rounded-full border px-3 font-sans text-[11px] font-semibold transition-colors active:scale-[0.97]',
-                showAllFormats
-                  ? 'border-brass bg-brass/15 text-ink'
-                  : 'border-hairline bg-elevated text-ink-secondary hover:border-hairline-strong hover:text-ink',
-              )}
-            >
-              {showAllFormats
-                ? t('template.modeOnly')
-                : `${t('template.allFormats')} (${TEMPLATE_REGISTRY.length})`}
-            </button>
-          </div>
+          <p className="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase">
+            {templates.length} Bingkai Tersedia
+          </p>
         </div>
 
         {templates.length > 0 ? (
@@ -173,7 +187,7 @@ export function FannedTemplateGallery({
                     </div>
                     <div className="px-0.5">
                       <p className="truncate font-sans text-[11px] font-semibold text-ink">
-                        {getShortCardTitle(tpl)}
+                        {tpl.collectionLabel}
                       </p>
                       <p className="truncate font-mono text-[9px] tracking-[0.08em] text-ink-muted uppercase">
                         {getFormatShortLabel(tpl.format.type)}

@@ -13,7 +13,8 @@ describe('AttractPage', () => {
     );
 
     expect(screen.getByRole('heading', { name: /Rusdi & Risa/i })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Sentuh Layar untuk Mulai/i }));
+    expect(screen.getByText(/SCAN TO START/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Mulai & Isi Nama/i }));
     expect(onStart).toHaveBeenCalledTimes(1);
   });
 });

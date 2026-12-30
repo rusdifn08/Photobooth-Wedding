@@ -1,3 +1,4 @@
+import { Images } from '@phosphor-icons/react';
 import { m } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '#app/providers/I18nProvider.tsx';
@@ -10,20 +11,24 @@ import {
   HairlineDivider,
   LanguageSegmentedToggle,
   MonogramCrest,
+  QrMonogramCard,
 } from '#shared/ui/index.ts';
 
 export interface AttractPageProps {
   onStart: () => void;
+  onOpenGallery?: () => void;
   onSecretAdminTap?: () => void;
 }
 
-export function AttractPage({ onStart, onSecretAdminTap }: AttractPageProps) {
+export function AttractPage({ onStart, onOpenGallery, onSecretAdminTap }: AttractPageProps) {
   const { t } = useTranslation();
   const { locale, setLocale } = useLocale();
   const { theme } = useTheme();
   const config = useWeddingEventStore((s) => s.config);
 
   const dateLabel = locale === 'id' ? config.dateFormattedId : config.dateFormattedEn;
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://rusdirisa.local';
+  const entryQrUrl = `${origin}/?entry=qr`;
 
   return (
     <div className="kiosk-lock pt-safe pb-safe relative flex min-h-dvh w-full flex-col overflow-hidden bg-canvas">
@@ -42,21 +47,13 @@ export function AttractPage({ onStart, onSecretAdminTap }: AttractPageProps) {
         />
       </header>
 
-      {/* Center Tap-Anywhere Hero */}
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: inner EditorialButton provides full keyboard activation */}
-      <main
-        onClick={() => {
-          soundEngine.unlock();
-          soundEngine.playTap();
-          onStart();
-        }}
-        className="relative z-10 flex flex-1 cursor-pointer flex-col items-center justify-center px-5 pb-10 text-center sm:px-6 sm:pb-16"
-      >
+      {/* Center QR Entry & Start Hero */}
+      <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-5 pb-8 text-center sm:px-6 sm:pb-12">
         <m.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="font-sans text-xs font-semibold tracking-[0.26em] text-brass uppercase"
+          className="font-sans text-[11px] font-semibold tracking-[0.26em] text-brass uppercase sm:text-xs"
         >
           {t('common.eyebrow')}
         </m.p>
@@ -65,34 +62,40 @@ export function AttractPage({ onStart, onSecretAdminTap }: AttractPageProps) {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-3 font-display text-[clamp(2.75rem,12vw,7.5rem)] leading-[0.98] font-medium tracking-[-0.02em] text-ink sm:mt-4"
+          className="mt-2 font-display text-[clamp(2.5rem,11vw,6.25rem)] leading-[0.98] font-medium tracking-[-0.02em] text-ink sm:mt-3"
         >
-          Rusdi <span className="italic font-normal text-brass">&amp;</span> Risa
+          Rusdi <span className="font-normal italic text-brass">&amp;</span> Risa
         </m.h1>
 
-        <div className="my-7 w-full max-w-md">
+        <div className="my-4 w-full max-w-sm sm:my-5">
           <HairlineDivider ornament />
         </div>
 
-        <p className="font-mono text-xs tracking-[0.22em] text-ink-secondary uppercase">
+        <p className="font-mono text-[11px] tracking-[0.2em] text-ink-secondary uppercase sm:text-xs">
           {dateLabel} • {config.hashtag}
         </p>
 
-        <p className="mt-4 max-w-md font-sans text-base text-ink-secondary sm:mt-5 sm:text-lg">
-          {t('attract.headline')}
-        </p>
-
+        {/* Main Entry QR Code */}
         <m.div
-          animate={{ scale: [1, 1.028, 1] }}
-          transition={{ duration: 3.4, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
-          className="mt-8 w-full max-w-xs sm:mt-10 sm:w-auto sm:max-w-none"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+          className="atelier-card mt-5 rounded-[18px] p-4 shadow-[var(--ambient-penumbra)] sm:mt-6 sm:p-5"
         >
+          <QrMonogramCard
+            value={entryQrUrl}
+            shortCode="SCAN TO START"
+            caption={t('attract.qrCaption')}
+            size={156}
+          />
+        </m.div>
+
+        <div className="mt-5 flex w-full max-w-xs flex-col gap-2.5 sm:mt-6 sm:max-w-md sm:flex-row sm:justify-center">
           <EditorialButton
             intent="primary"
-            size="xl"
+            size="lg"
             className="w-full sm:w-auto"
-            onClick={(e) => {
-              e.stopPropagation();
+            onClick={() => {
               soundEngine.unlock();
               soundEngine.playTap();
               onStart();
@@ -100,9 +103,26 @@ export function AttractPage({ onStart, onSecretAdminTap }: AttractPageProps) {
           >
             {t('attract.cta')}
           </EditorialButton>
-        </m.div>
 
-        <p className="mt-5 font-sans text-xs tracking-wide text-ink-muted">{t('attract.hint')}</p>
+          {onOpenGallery && (
+            <EditorialButton
+              intent="secondary"
+              size="lg"
+              leftIcon={<Images size={18} weight="light" className="text-brass" />}
+              className="w-full sm:w-auto"
+              onClick={() => {
+                soundEngine.playTap();
+                onOpenGallery();
+              }}
+            >
+              {t('attract.viewGallery')}
+            </EditorialButton>
+          )}
+        </div>
+
+        <p className="mt-3 font-sans text-[11px] tracking-wide text-ink-muted sm:text-xs">
+          {t('attract.hint')}
+        </p>
       </main>
     </div>
   );
