@@ -68,7 +68,7 @@ export const TEMPLATE_02_BLUSH_SKY_STRIP_3: PhotoboothTemplate = {
     dynamicTexts: [],
   },
   defaults: {
-    filterId: 'natural-true',
+    filterId: 'atelier-true',
     tasteFx: {
       filmGrain: 0,
       lightLeak: false,

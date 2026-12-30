@@ -57,7 +57,7 @@ export const TEMPLATE_04_BLUSH_SKY_DUO_2: PhotoboothTemplate = {
     dynamicTexts: [],
   },
   defaults: {
-    filterId: 'natural-true',
+    filterId: 'atelier-true',
     tasteFx: {
       filmGrain: 0,
       lightLeak: false,

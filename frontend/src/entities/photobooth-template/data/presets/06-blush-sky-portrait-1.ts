@@ -46,7 +46,7 @@ export const TEMPLATE_06_BLUSH_SKY_PORTRAIT_1: PhotoboothTemplate = {
     dynamicTexts: [],
   },
   defaults: {
-    filterId: 'natural-true',
+    filterId: 'atelier-true',
     tasteFx: {
       filmGrain: 0,
       lightLeak: false,

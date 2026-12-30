@@ -85,15 +85,22 @@
   "camera": {
     "step": "Kamera",
     "hint": "Atur Posisi & Pilih Nuansa Warna",
+    "remoteHint": "Tekan Spasi / Remote utk Cekrek",
     "eyeLineCue": "Lihat ke Lensa Kamera ↑",
     "cta": "Mulai Potret",
+    "instantCta": "Potret Instan",
+    "snapNow": "Cekrek Sekarang!",
     "timerLabel": "Timer {{sec}}d",
     "instant": "Instan",
+    "beautyLabel": "Kulit Halus",
+    "ratioBadge": "Rasio 1:1",
     "connecting": "Menghubungkan ulang kamera sebentar — mohon tunggu sejenak.",
     "demoMode": "Pratinjau Studio Aktif"
   },
   "capture": {
     "poseCue": "Pose {{current}} dari {{total}} — Berikan Senyum Terbaik!",
+    "instantCue": "Pose {{current}}/{{total}} — Ketuk Tombol untuk Potret (Tanpa Waktu)",
+    "overrideHint": "Ketuk lagi untuk langsung memotret!",
     "retakeCue": "Ulangi Pose {{slot}} — Lihat ke Lensa!",
     "capturing": "Mengabadikan...",
     "recording": "Merekam Ucapan..."

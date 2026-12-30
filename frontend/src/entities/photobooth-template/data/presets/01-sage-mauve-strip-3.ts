@@ -68,7 +68,7 @@ export const TEMPLATE_01_SAGE_MAUVE_STRIP_3: PhotoboothTemplate = {
     dynamicTexts: [],
   },
   defaults: {
-    filterId: 'natural-true',
+    filterId: 'atelier-true',
     tasteFx: {
       filmGrain: 0,
       lightLeak: false,

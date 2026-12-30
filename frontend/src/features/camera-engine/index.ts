@@ -1,5 +1,6 @@
 export { type CaptureFrameOptions, captureFrameToBlob } from './lib/captureFrame.ts';
 export { mediaStreamManager } from './lib/mediaStreamManager.ts';
+export { attachRemoteClickerListener } from './lib/remoteClickerListener.ts';
 export {
   createSyntheticStudioStream,
   type SyntheticStudioStreamHandle,

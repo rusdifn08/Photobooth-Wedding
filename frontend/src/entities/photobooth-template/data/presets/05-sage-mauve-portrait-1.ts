@@ -46,7 +46,7 @@ export const TEMPLATE_05_SAGE_MAUVE_PORTRAIT_1: PhotoboothTemplate = {
     dynamicTexts: [],
   },
   defaults: {
-    filterId: 'natural-true',
+    filterId: 'atelier-true',
     tasteFx: {
       filmGrain: 0,
       lightLeak: false,

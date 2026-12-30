@@ -1,6 +1,11 @@
 import { create } from 'zustand';
 import type { SignatureStroke } from '#entities/guest-wish/index.ts';
 import { DEFAULT_TEMPLATE_ID } from '#entities/photobooth-template/index.ts';
+import {
+  type BeautyLevel,
+  DEFAULT_BEAUTY_LEVEL,
+  DEFAULT_FILTER_ID,
+} from '#features/webgl-filters/index.ts';
 import type { CaptureMode } from '#shared/contracts/index.ts';
 import { blobManager } from '#shared/lib/index.ts';
 
@@ -28,6 +33,7 @@ export interface SessionEditorState {
   mode: CaptureMode;
   templateId: string;
   filterId: string;
+  beautyLevel: BeautyLevel;
   timerSeconds: 0 | 3 | 5;
   capturedSlots: Record<number, CapturedSlotEntry>;
   stickers: StudioStickerNode[];
@@ -54,6 +60,7 @@ export interface SessionEditorState {
   setMode: (mode: CaptureMode) => void;
   setTemplateId: (templateId: string, defaultFilterId?: string) => void;
   setFilterId: (filterId: string) => void;
+  setBeautyLevel: (level: BeautyLevel) => void;
   setTimerSeconds: (seconds: 0 | 3 | 5) => void;
   setSlotPhoto: (slotIndex: number, blob: Blob) => string;
   swapSlots: (indexA: number, indexB: number) => void;
@@ -89,8 +96,9 @@ const EMPTY_STATE = {
   guestName: '',
   mode: 'strip_2x6' as CaptureMode,
   templateId: DEFAULT_TEMPLATE_ID,
-  filterId: 'natural-true',
-  timerSeconds: 3 as 0 | 3 | 5,
+  filterId: DEFAULT_FILTER_ID,
+  beautyLevel: DEFAULT_BEAUTY_LEVEL,
+  timerSeconds: 0 as 0 | 3 | 5,
   capturedSlots: {} as Record<number, CapturedSlotEntry>,
   stickers: [] as StudioStickerNode[],
   signatures: [] as SignatureStroke[],
@@ -133,6 +141,7 @@ export const useSessionEditorStore = create<SessionEditorState>()((set, get) => 
     })),
 
   setFilterId: (filterId) => set({ filterId }),
+  setBeautyLevel: (beautyLevel) => set({ beautyLevel }),
   setTimerSeconds: (timerSeconds) => set({ timerSeconds }),
 
   setSlotPhoto: (slotIndex, blob) => {

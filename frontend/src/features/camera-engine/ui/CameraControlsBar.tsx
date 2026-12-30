@@ -4,28 +4,30 @@ import { cn } from '#shared/lib/index.ts';
 export interface CameraControlsBarProps {
   timerSeconds: 0 | 3 | 5;
   mirrorPreview: boolean;
+  instantLabel?: string;
   onTimerChange: (next: 0 | 3 | 5) => void;
   onMirrorToggle: () => void;
   className?: string;
 }
 
-const TIMER_OPTIONS: Array<0 | 3 | 5> = [3, 5, 0];
+const TIMER_OPTIONS: Array<0 | 3 | 5> = [0, 3, 5];
 
 export function CameraControlsBar({
   timerSeconds,
   mirrorPreview,
+  instantLabel = 'Instan',
   onTimerChange,
   onMirrorToggle,
   className,
 }: CameraControlsBarProps) {
   return (
-    <div className={cn('flex items-center gap-2', className)}>
+    <div className={cn('flex items-center gap-1.5 sm:gap-2', className)}>
       <fieldset
         aria-label="Countdown timer"
-        className="m-0 inline-flex min-h-10 items-center gap-0.5 rounded-[10px] border border-[#F6F1E7]/18 bg-[#12110F]/65 p-1 sm:min-h-14 sm:gap-1"
+        className="m-0 inline-flex min-h-10 items-center gap-0.5 rounded-[10px] border border-[#F6F1E7]/18 bg-[#12110F]/65 p-0.5 sm:min-h-12 sm:gap-1 sm:p-1"
       >
-        <span className="px-1.5 text-[#D4B47A] sm:px-2">
-          <Timer size={16} weight="light" className="sm:h-[18px] sm:w-[18px]" />
+        <span className="hidden px-1.5 text-[#D4B47A] sm:inline-flex">
+          <Timer size={16} weight="light" />
         </span>
         {TIMER_OPTIONS.map((sec) => {
           const active = timerSeconds === sec;
@@ -36,11 +38,11 @@ export function CameraControlsBar({
               aria-pressed={active}
               onClick={() => onTimerChange(sec)}
               className={cn(
-                'min-h-8 min-w-9 cursor-pointer rounded-[7px] px-1.5 font-mono text-[11px] font-medium transition-colors sm:min-h-11 sm:min-w-12 sm:rounded-[8px] sm:px-2.5 sm:text-xs',
+                'min-h-8 cursor-pointer rounded-[7px] px-2.5 font-sans text-[11px] font-semibold transition-colors sm:min-h-9 sm:rounded-[8px] sm:px-3 sm:text-xs',
                 active ? 'bg-[#D4B47A] text-[#141311]' : 'text-[#C7BFAF] hover:text-[#FDFBF7]',
               )}
             >
-              {sec === 0 ? '0s' : `${sec}s`}
+              {sec === 0 ? instantLabel : `${sec}d`}
             </button>
           );
         })}
@@ -52,7 +54,7 @@ export function CameraControlsBar({
         aria-pressed={mirrorPreview}
         onClick={onMirrorToggle}
         className={cn(
-          'inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[10px] border transition-colors sm:h-14 sm:w-14',
+          'inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[10px] border transition-colors sm:h-12 sm:w-12',
           mirrorPreview
             ? 'border-[#D4B47A] bg-[#D4B47A]/20 text-[#E4CCA0]'
             : 'border-[#F6F1E7]/18 bg-[#12110F]/65 text-[#C7BFAF]',

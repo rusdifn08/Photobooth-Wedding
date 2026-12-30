@@ -4,7 +4,13 @@ import {
   mediaStreamManager,
   useCameraStore,
 } from '#features/camera-engine/index.ts';
-import { getFilterById, WebGLFilterPipeline } from '#features/webgl-filters/index.ts';
+import {
+  type BeautyLevel,
+  DEFAULT_BEAUTY_LEVEL,
+  getBeautyPreset,
+  getFilterById,
+  WebGLFilterPipeline,
+} from '#features/webgl-filters/index.ts';
 import { SpotlightCountdownEdge } from '#shared/fx/index.ts';
 import { cn } from '#shared/lib/index.ts';
 import { CountdownDigit } from '#shared/ui/index.ts';
@@ -17,8 +23,11 @@ export interface LiveCameraStageHandle {
 
 export interface LiveCameraStageProps {
   filterId: string;
+  beautyLevel?: BeautyLevel;
   mirrorPreview?: boolean;
-  aspectRatio?: string;
+  /** Exact width / height ratio of the active template photo slot (1:1 WYSIWYG framing). */
+  targetAspectRatio?: number;
+  frameRatioLabel?: string;
   countdownValue?: number | null;
   countdownProgress?: number;
   className?: string;
@@ -28,8 +37,10 @@ export const LiveCameraStage = forwardRef<LiveCameraStageHandle, LiveCameraStage
   function LiveCameraStage(
     {
       filterId,
+      beautyLevel = DEFAULT_BEAUTY_LEVEL,
       mirrorPreview = true,
-      aspectRatio,
+      targetAspectRatio,
+      frameRatioLabel,
       countdownValue = null,
       countdownProgress = 0,
       className,
@@ -45,24 +56,71 @@ export const LiveCameraStage = forwardRef<LiveCameraStageHandle, LiveCameraStage
     const unmirrorCapture = useCameraStore((s) => s.unmirrorCapture);
     const cameraStatus = useCameraStore((s) => s.status);
     const activeFilter = getFilterById(filterId);
+    const activeBeauty = getBeautyPreset(beautyLevel);
 
     const filterRef = useRef(activeFilter);
     filterRef.current = activeFilter;
+    const beautyRef = useRef(activeBeauty);
+    beautyRef.current = activeBeauty;
     const mirrorRef = useRef(mirrorPreview);
     mirrorRef.current = mirrorPreview;
+    const ratioRef = useRef(targetAspectRatio);
+    ratioRef.current = targetAspectRatio;
 
     useImperativeHandle(ref, () => ({
       captureSnapshot: async () => {
-        const useWebgl = !useCssFallback && pipelineRef.current?.isReady();
-        const source = useWebgl ? canvasRef.current : videoRef.current;
+        const pipeline = pipelineRef.current;
+        const useWebgl = !useCssFallback && pipeline?.isReady();
+        const video = videoRef.current;
+        const canvas = canvasRef.current;
+
+        if (useWebgl && pipeline && video && canvas && video.readyState >= 2) {
+          const shouldUnmirror = unmirrorCapture && mirrorRef.current;
+          if (shouldUnmirror) {
+            pipeline.renderFrame(
+              video,
+              filterRef.current.uniforms,
+              {
+                preset: beautyRef.current,
+                multiplier: filterRef.current.beautyMultiplier,
+              },
+              false,
+              performance.now() * 0.001,
+              ratioRef.current,
+            );
+          }
+          try {
+            const blob = await captureFrameToBlob(canvas, {
+              quality: 0.95,
+            });
+            if (shouldUnmirror) {
+              pipeline.renderFrame(
+                video,
+                filterRef.current.uniforms,
+                {
+                  preset: beautyRef.current,
+                  multiplier: filterRef.current.beautyMultiplier,
+                },
+                true,
+                performance.now() * 0.001,
+                ratioRef.current,
+              );
+            }
+            return blob;
+          } catch {
+            return new Blob(['studio-frame'], { type: 'image/jpeg' });
+          }
+        }
+
+        const source = useWebgl ? canvas : video;
         if (!source) {
-          // Graceful fallback synthetic blob in headless/jsdom environments
           return new Blob(['studio-frame'], { type: 'image/jpeg' });
         }
         try {
           return await captureFrameToBlob(source, {
-            unmirror: !useWebgl && !unmirrorCapture,
+            unmirror: !useWebgl && unmirrorCapture && mirrorRef.current,
             cssFilter: useWebgl ? undefined : filterRef.current.cssFilterFallback,
+            targetAspectRatio: ratioRef.current,
             quality: 0.95,
           });
         } catch {
@@ -103,8 +161,13 @@ export const LiveCameraStage = forwardRef<LiveCameraStageHandle, LiveCameraStage
                 pipeline.renderFrame(
                   videoRef.current,
                   filterRef.current.uniforms,
+                  {
+                    preset: beautyRef.current,
+                    multiplier: filterRef.current.beautyMultiplier,
+                  },
                   mirrorRef.current,
                   (now - startedAt) * 0.001,
+                  ratioRef.current,
                 );
               }
               rafId = requestAnimationFrame(loop);
@@ -125,56 +188,72 @@ export const LiveCameraStage = forwardRef<LiveCameraStageHandle, LiveCameraStage
       };
     }, [selectedDeviceId]);
 
+    const ratio = targetAspectRatio && targetAspectRatio > 0 ? targetAspectRatio : 4 / 3;
+
     return (
       <div
         className={cn(
-          'relative flex w-full max-w-4xl items-center justify-center overflow-hidden rounded-[12px] bg-[#11100E]',
-          !aspectRatio && 'aspect-[3/4] sm:aspect-[4/3]',
+          'flex h-full w-full items-center justify-center px-2 py-1 sm:px-4',
           className,
         )}
-        style={aspectRatio ? { aspectRatio } : undefined}
       >
-        <SpotlightCountdownEdge
-          active={countdownValue !== null && countdownValue > 0}
-          pulseKey={countdownValue ?? 0}
-        />
-
-        {/* Video element stays active for WebGL upload or CSS fallback */}
-        <video
-          ref={videoRef}
-          autoPlay
-          playsInline
-          muted
+        <div
+          className="relative w-full overflow-hidden rounded-[12px] border border-[#D4B47A]/40 bg-[#11100E] shadow-[0_16px_48px_rgba(0,0,0,0.45)]"
           style={{
-            filter: useCssFallback ? activeFilter.cssFilterFallback : undefined,
-            transform: mirrorPreview ? 'scaleX(-1)' : undefined,
+            aspectRatio: String(ratio),
+            maxWidth: `min(100%, calc(48dvh * ${ratio}), 760px)`,
           }}
-          className={cn(
-            'h-full w-full object-cover',
-            !useCssFallback && 'pointer-events-none opacity-0 absolute inset-0',
+        >
+          <SpotlightCountdownEdge
+            active={countdownValue !== null && countdownValue > 0}
+            pulseKey={countdownValue ?? 0}
+          />
+
+          {/* Video element stays active for WebGL upload or CSS fallback */}
+          <video
+            ref={videoRef}
+            autoPlay
+            playsInline
+            muted
+            style={{
+              filter: useCssFallback ? activeFilter.cssFilterFallback : undefined,
+              transform: mirrorPreview ? 'scaleX(-1)' : undefined,
+            }}
+            className={cn(
+              'h-full w-full object-cover',
+              !useCssFallback && 'pointer-events-none absolute inset-0 opacity-0',
+            )}
+          />
+
+          {!useCssFallback && <canvas ref={canvasRef} className="h-full w-full object-cover" />}
+
+          {/* Leica-style optical viewfinder corner brackets */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-3 sm:inset-5">
+            <span className="absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-[#FDFBF7]/55 sm:h-7 sm:w-7" />
+            <span className="absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-[#FDFBF7]/55 sm:h-7 sm:w-7" />
+            <span className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-[#FDFBF7]/55 sm:h-7 sm:w-7" />
+            <span className="absolute right-0 bottom-0 h-4 w-4 border-r-2 border-b-2 border-[#FDFBF7]/55 sm:h-7 sm:w-7" />
+          </div>
+
+          {/* Center Countdown */}
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <CountdownDigit value={countdownValue} progress={countdownProgress} />
+          </div>
+
+          {/* Top-left camera status pill */}
+          {cameraStatus === 'demo-studio' && (
+            <span className="pointer-events-none absolute top-2.5 left-2.5 rounded-full border border-[#D4B47A]/40 bg-[#12110F]/75 px-2.5 py-0.5 font-mono text-[9px] tracking-[0.14em] text-[#E4CCA0] uppercase sm:top-3.5 sm:left-3.5 sm:px-3 sm:py-1 sm:text-[10px]">
+              Demo Studio Feed
+            </span>
           )}
-        />
 
-        {!useCssFallback && <canvas ref={canvasRef} className="h-full w-full object-cover" />}
-
-        {/* Leica-style optical viewfinder corner brackets */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-3 sm:inset-6">
-          <span className="absolute top-0 left-0 h-5 w-5 border-t-2 border-l-2 border-[#FDFBF7]/45 sm:h-8 sm:w-8" />
-          <span className="absolute top-0 right-0 h-5 w-5 border-t-2 border-r-2 border-[#FDFBF7]/45 sm:h-8 sm:w-8" />
-          <span className="absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-[#FDFBF7]/45 sm:h-8 sm:w-8" />
-          <span className="absolute right-0 bottom-0 h-5 w-5 border-r-2 border-b-2 border-[#FDFBF7]/45 sm:h-8 sm:w-8" />
+          {/* Top-right exact frame ratio indicator */}
+          {frameRatioLabel && (
+            <span className="pointer-events-none absolute top-2.5 right-2.5 rounded-full border border-[#F6F1E7]/25 bg-[#12110F]/75 px-2.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-[#FDFBF7] uppercase sm:top-3.5 sm:right-3.5 sm:px-3 sm:py-1 sm:text-[10px]">
+              {frameRatioLabel}
+            </span>
+          )}
         </div>
-
-        {/* Center Countdown */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <CountdownDigit value={countdownValue} progress={countdownProgress} />
-        </div>
-
-        {cameraStatus === 'demo-studio' && (
-          <span className="pointer-events-none absolute top-4 left-4 rounded-full border border-[#D4B47A]/40 bg-[#12110F]/70 px-3 py-1 font-mono text-[10px] tracking-[0.16em] text-[#E4CCA0] uppercase">
-            Demo Studio Feed
-          </span>
-        )}
       </div>
     );
   },

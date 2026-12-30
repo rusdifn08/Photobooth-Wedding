@@ -5,6 +5,7 @@ import { OpticalFrame } from '../atoms/OpticalFrame.tsx';
 export interface SlotBadgeThumbnailProps {
   slotIndex: number;
   imageUrl?: string;
+  aspectRatio?: string;
   active?: boolean;
   retakeLabel?: string;
   onRetake?: (slotIndex: number) => void;
@@ -14,6 +15,7 @@ export interface SlotBadgeThumbnailProps {
 export function SlotBadgeThumbnail({
   slotIndex,
   imageUrl,
+  aspectRatio = '4 / 3',
   active = false,
   retakeLabel,
   onRetake,
@@ -25,7 +27,7 @@ export function SlotBadgeThumbnail({
     <div className={cn('flex flex-col gap-2', className)}>
       <div className="relative">
         <OpticalFrame
-          aspectRatio="4 / 3"
+          aspectRatio={aspectRatio}
           selected={active}
           className={cn('w-full bg-subtle', !imageUrl && 'border-dashed border-hairline-strong')}
         >

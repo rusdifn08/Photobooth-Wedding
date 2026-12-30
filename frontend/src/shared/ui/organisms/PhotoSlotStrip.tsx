@@ -4,6 +4,7 @@ import { SlotBadgeThumbnail } from '../molecules/SlotBadgeThumbnail.tsx';
 export interface PhotoSlotItem {
   slotIndex: number;
   imageUrl?: string;
+  aspectRatio?: string;
 }
 
 export interface PhotoSlotStripProps {
@@ -40,6 +41,7 @@ export function PhotoSlotStrip({
           key={slot.slotIndex}
           slotIndex={slot.slotIndex}
           imageUrl={slot.imageUrl}
+          aspectRatio={slot.aspectRatio}
           active={activeSlotIndex === slot.slotIndex}
           retakeLabel={retakeLabelBuilder?.(slot.slotIndex + 1)}
           onRetake={onRetake}
